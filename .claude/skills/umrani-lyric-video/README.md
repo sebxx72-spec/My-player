@@ -1,4 +1,4 @@
-# Umrani Lyric Video — skill
+# UMRANI SKILL
 
 Ek Sindhi/Urdu lyric video banata hai, **Umrani style** mein.
 Tum ek reference video doge, ye us ki lyrics screen se parh kar, usi ki awaz ke saath,
@@ -34,8 +34,9 @@ install karni baqi hai. Kuch bhi apne aap install nahi karta — pehle poochhta 
 
 Haath se karna ho to bas itna hai: poora folder `.claude/skills/` ke andar rakh do.
 
-Kisi aur AI mein (jahan skills ka system na ho): `SKILL.md` ka text paste kar do. Us mein saari
-naap-jokh likhi hui hai, folder ke bagair bhi style bana sakta hai.
+Kisi aur AI mein (jahan skills ka system na ho): `SKILL.md` ka poora text paste kar do.
+Us mein har cheez likhi hui hai — har layer, har position, har font, har effect ka waqt,
+emoji ke codepoints tak — isliye folder ke bagair bhi wahi style ban sakta hai.
 
 ---
 
@@ -63,8 +64,11 @@ AI khud ye sab karega, magar jaan lo ke hoga kya:
 3. Reference video ki lyrics screen se parhega aur un ki timing **frame gin kar** nikalega.
 4. Us video se awaz alag karega (TikTok wala aakhri hissa kaat kar).
 5. Pehle chand frames dikhayega. Tum OK karoge to poori video banayega.
-6. Aakhir mein `verify.sh` chala kar khud check karega — size, fps, awaz, lambai,
-   emoji font, aur ye ke template mein koi chher-chhar to nahi hui.
+6. Aakhir mein `verify.sh` chala kar khud check karega — 17 cheezein: size, fps, awaz, lambai,
+   cut-out, emoji font, watermark ka naam, aur ye ke template mein koi chher-chhar to nahi hui.
+
+Poori tafseel `SKILL.md` mein hai: har layer, har naap, har effect ka waqt, font kaise chuna gaya,
+emoji ke codepoints, aur kya galat ho sakta hai.
 
 ## Kya badalta hai, kya nahi
 

@@ -50,6 +50,7 @@ chk "playwright + chromium" \
     "node -e \"require('playwright').chromium.executablePath()\"" \
     "npm i playwright && npx playwright install chromium"
 chk "rembg + pillow"    "python3 -c 'import rembg, PIL'"                   "pip install \"rembg[cpu]\" pillow"
+chk "rangeen emoji font" "fc-list | grep -qi NotoColorEmoji"                  "apt install fonts-noto-color-emoji"
 
 echo
 if [ "$MISS" = "0" ]; then
@@ -58,5 +59,5 @@ else
   echo "Upar jo [NAHI] likha hai wo install kar lo, phir sab taiyar hai."
 fi
 echo
-echo "Istemal: AI se kaho \"is skill se lyric video banao\" aur reference video do."
-echo "Wo tumse singer ki photo, larki ki photo aur watermark ka naam maangega."
+echo "Istemal: AI se kaho \"Umrani skill se lyric video banao\" aur reference video do."
+echo "Wo tumse singer ki photo aur watermark ka naam maangega (is style mein larki nahi hai)."
