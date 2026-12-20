@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="sd">
+<head>
+<meta charset="utf-8">
+<title>Umrani lyric video</title>
+<style>
+/* ===========================================================
+   UMRANI STYLE
+   Background + lighting + effects : hamare apne (Ajrak style)
+   Text, font, size, jagah, emoji, lyric animation : reference
+   video se naap kar li gayi (576x576 -> 1080x1080, x1.875)
+   =========================================================== */
+@font-face{font-family:Naskh;font-weight:700;src:url(assets/fonts/noto-naskh-arabic-700-normal.woff2)}
+@font-face{font-family:Sans;font-weight:400;src:url(assets/fonts/roboto-latin-400-normal.woff2)}
+html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
+.abs{position:absolute}
+.ctr{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+
+/* ---------- HAMARA background aur lighting (badalna nahi) ---------- */
+#bg{inset:0;background:radial-gradient(110% 80% at 28% 28%,#2a0d12 0%,#160a0e 52%,#07060a 100%)}
+#bgRed{inset:0;background:radial-gradient(70% 60% at 86% 80%,rgba(120,18,22,.5),transparent 70%)}
+#ajrakBg{left:-150px;top:-150px;opacity:.10;mix-blend-mode:screen}
+#leak{inset:0;mix-blend-mode:screen;opacity:0;
+  background:linear-gradient(100deg,#d9622b 0%,#e8943f 32%,#efc26a 62%,#f3d68a 100%)}
+#fx{inset:0}
+#fire{left:0;top:0;width:210px;height:1080px;mix-blend-mode:screen;opacity:0;
+  background:linear-gradient(to right,rgba(255,132,44,.95),rgba(226,96,32,.40) 40%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)}
+#grain{inset:0;mix-blend-mode:overlay;opacity:.17}
+#vig{inset:0;background:radial-gradient(92% 82% at 50% 48%,transparent 55%,rgba(0,0,0,.7) 100%)}
+#black{inset:0;background:#000}
+
+/* ---------- Singer cut-out: reference jaisi jagah, neeche baayen ----------
+   reference: x 0 se, oonchai frame ki 0.538 -> 1080 par 580px            */
+#singer{left:0;bottom:0;height:580px;width:auto;
+  filter:contrast(1.03) saturate(1.02) drop-shadow(0 0 24px rgba(0,0,0,.65))}
+
+/* ---------- Upar wali emoji qatar ----------
+   reference: markaz x 0.4497, y 0.3924 ; emoji ki oonchai 17/576       */
+#emTop{left:136px;top:399px;width:700px;height:50px;
+  font:28.5px/1 "Noto Color Emoji";letter-spacing:0;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.85))}
+
+/* ---------- Lyrics ----------
+   reference: markaz x 0.572, y 0.487 ; harf ki oonchai 22/576 -> 37px  */
+#lyricBox{left:268px;top:426px;width:700px;height:200px}
+.line{position:absolute;direction:rtl;white-space:nowrap;text-align:center;
+  font:700 37px/1.4 Naskh;color:#fff;
+  text-shadow:0 0 10px rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.95)}
+
+/* ---------- Watermark naam ----------
+   reference: markaz x 0.5764, y 0.5677 ; oonchai 9/576 -> ~21px        */
+#wmName{left:272px;top:593px;width:700px;height:40px;
+  font:400 21px/1 Sans;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95)}
+
+/* ---------- Neeche wali emoji qatar ----------
+   reference: markaz x 0.5755, y 0.5894 ; oonchai 8/576 -> 12px         */
+#emBot{left:271px;top:622px;width:700px;height:30px;
+  font:12px/1 "Noto Color Emoji";filter:drop-shadow(0 1px 3px rgba(0,0,0,.9))}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs" id="bg"></div>
+  <div class="abs" id="bgRed"></div>
+  <svg class="abs" id="ajrakBg" width="1380" height="1380"><rect width="100%" height="100%" fill="url(#ajrak)"/></svg>
+  <div class="abs" id="leak"></div>
+  <div class="abs" id="fire"></div>
+  <canvas class="abs" id="fx" width="1080" height="1080"></canvas>
+  <img class="abs" id="singer" src="assets/singer_cut.png">
+  <div class="abs ctr" id="emTop"></div>
+  <div class="abs ctr" id="lyricBox"></div>
+  <div class="abs ctr" id="wmName"></div>
+  <div class="abs ctr" id="emBot"></div>
+  <canvas class="abs" id="grain" width="540" height="540" style="width:1080px;height:1080px"></canvas>
+  <div class="abs" id="vig"></div>
+  <div class="abs" id="black"></div>
+</div>
+
+<!-- Ajrak (Sindhi block-print) pattern, khud bana hua -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="tile">
+      <rect width="120" height="120" fill="#7a1418"/>
+      <rect x="4" y="4" width="112" height="112" fill="none" stroke="#120a16" stroke-width="3"/>
+      <g transform="translate(60 60)">
+        <rect x="-34" y="-34" width="68" height="68" fill="#1c2152"/>
+        <rect x="-34" y="-34" width="68" height="68" fill="#1c2152" transform="rotate(45)"/>
+        <circle r="26" fill="#7a1418" stroke="#120a16" stroke-width="3"/>
+        <g fill="#f1e6cf">
+          <circle r="5"/>
+          <circle cx="0" cy="-16" r="3.2"/><circle cx="0" cy="16" r="3.2"/><circle cx="-16" cy="0" r="3.2"/><circle cx="16" cy="0" r="3.2"/>
+          <circle cx="11" cy="11" r="2.5"/><circle cx="-11" cy="11" r="2.5"/><circle cx="11" cy="-11" r="2.5"/><circle cx="-11" cy="-11" r="2.5"/>
+        </g>
+      </g>
+      <g fill="#f1e6cf"><circle cx="10" cy="10" r="3"/><circle cx="110" cy="10" r="3"/><circle cx="10" cy="110" r="3"/><circle cx="110" cy="110" r="3"/>
+        <circle cx="60" cy="8" r="2.2"/><circle cx="60" cy="112" r="2.2"/><circle cx="8" cy="60" r="2.2"/><circle cx="112" cy="60" r="2.2"/></g>
+    </g>
+    <pattern id="ajrak" width="120" height="120" patternUnits="userSpaceOnUse"><use href="#tile"/></pattern>
+  </defs>
+</svg>
+
+<script src="lyrics.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const C=window.CONFIG, L=window.LYRICS;
+$('wmName').textContent=C.watermark||'';
+$('emTop').textContent=(C.emojiTop===undefined)?"\u{1F979}\u2764\uFE0F\u200D\u{1FA79}\u{1F3A7}":C.emojiTop;
+$('emBot').textContent=(C.emojiBottom===undefined)?"\u2764\uFE0F\u{1F98B}\u{1F970}\u{1F338}":C.emojiBottom;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const easeIn=x=>Math.pow(clamp(x),2);
+function rnd(i){const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+
+const box=$('lyricBox');
+const els=L.map(l=>{const d=document.createElement('div');d.className='line';d.textContent=l.t;
+  d.style.opacity=0;box.appendChild(d);return d});
+// Sab lines ka font size EK hi — sab se chaudi line ke hisaab se.
+(function(){
+  const BASE=37, MAXW=660;
+  let maxw=0; for(const d of els) maxw=Math.max(maxw,d.getBoundingClientRect().width);
+  const size = maxw>MAXW ? BASE*MAXW/maxw : BASE;
+  for(const d of els) d.style.fontSize=size.toFixed(2)+'px';
+})();
+
+const gc=$('grain').getContext('2d');const grains=[];
+for(let k=0;k<6;k++){const im=gc.createImageData(540,540);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}grains.push(im)}
+const fx=$('fx').getContext('2d');
+
+function drawFx(t){
+  fx.clearRect(0,0,1080,1080);
+  for(let i=0;i<55;i++){
+    const sp=12+rnd(i)*26, x0=rnd(i+.3)*1080, ph=rnd(i+.7)*1200;
+    const y=1080-((t*sp+ph)%1250), x=x0+Math.sin(t*.5+i)*18;
+    const s=1+rnd(i+.9)*2.2, tw=.3+.7*Math.abs(Math.sin(t*1.5+i*3.1));
+    fx.fillStyle=`rgba(255,${215+rnd(i+2)*35|0},160,${.45*tw})`;
+    fx.beginPath();fx.arc(x,y,s,0,7);fx.fill();
+  }
+}
+// hamara warm flash: 1.03 s se har 5 sec
+function leakAt(t){
+  const k=Math.round((t-1.03)/5), c=1.03+5*k, d=t-c;
+  if(d<-0.08||d>0.42)return 0;
+  return d<0.05?ease((d+0.08)/0.13):1-easeIn((d-0.05)/0.37);
+}
+
+// reference ka lyric animation: ~0.50s narmi se aana, ~0.45s jaana
+const IN=0.50, OUT=0.45;
+// reference ka title blink: 0.567s on, 0.40s off
+const BON=0.567, BOFF=0.400;
+
+window.renderFrame=function(t){
+  $('stage').style.transform=`scale(${1+0.025*(t/C.duration)})`;
+  $('ajrakBg').style.transform=`translate(${-(t*8)%120}px,${-(t*5)%120}px)`;
+  const lk=leakAt(t);
+  $('leak').style.opacity=(0.95*lk).toFixed(3);
+  const fl=0.05+0.02*Math.sin(t*2.3)+0.015*Math.sin(t*5.7+1.3);
+  $('fire').style.opacity=(fl+0.90*lk).toFixed(3);
+  $('fire').style.transform=`scaleX(${(1+0.14*Math.sin(t*1.7+0.6)).toFixed(3)})`;
+  drawFx(t);
+
+  L.forEach((l,i)=>{
+    const el=els[i];
+    if(t<l.s-0.01||t>l.e+OUT){el.style.opacity=0;return}
+    const pi=ease((t-l.s)/IN), po=easeIn((t-l.e)/OUT);
+    let op=pi*(1-po);
+    if(l.title){
+      const ph=(t-l.s)%(BON+BOFF);
+      op*= ph<BON ? 1 : 0;
+    }
+    el.style.opacity=op.toFixed(3);
+    el.style.filter=`blur(${((1-pi)*8+po*8).toFixed(2)}px)`;
+  });
+
+  // emoji aur watermark: pehli line ke saath aate, aakhri ke saath jaate hain
+  const emO=Math.min(ease((t-0.30)/0.6), 1-easeIn((t-(C.duration-1.1))/0.9));
+  const o=Math.max(0,emO).toFixed(3);
+  $('emTop').style.opacity=o; $('emBot').style.opacity=o; $('wmName').style.opacity=o;
+
+  gc.putImageData(grains[Math.floor(t*30)%grains.length],0,0);
+  $('black').style.opacity=Math.max(1-ease(t/0.5), easeIn((t-(C.duration-0.55))/0.55));
+};
+window.renderFrame(0);
+</script>
+</body>
+</html>
