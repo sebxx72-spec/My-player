@@ -7,7 +7,7 @@
 // Waqt gaane ki apni awaz ka hai; 0.00 = clip ka shuru.
 window.CONFIG = {
   singerAr: "شمن علي ميرالي",
-  singerEn: "Aqsa Edits",
+  singerEn: "Minahil Edits",
   handle: "",
   duration: 30.00,
 };

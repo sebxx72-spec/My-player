@@ -74,10 +74,11 @@ Then:
 
 - Run `cutout.py` on **both** photos to strip their backgrounds (see "Preparing the two cut-outs").
   Save them as `assets/singer_cut.png` and `assets/girl.png`.
-- Put the watermark name in `lyrics.js` as `singerEn`, in **title case**: `Aqsa Edits`, never
-  `AQSA EDITS`. Great Vibes is a joining script; in capitals the letters stop joining and the word
+- Put the watermark name in `lyrics.js` as `singerEn`, in **title case**: `Minahil Edits`, never
+  `MINAHIL EDITS`. Great Vibes is a joining script; in capitals the letters stop joining and the word
   turns into a smear. If the user types it in capitals, write it in title case anyway and say why.
-  This has been got wrong twice.
+  This has been got wrong twice. The user's current watermark is **`Minahil Edits`** (it was
+  `Aqsa Edits` until December 2026) — use it unless he names another one for that video.
 
 Also confirm, if not obvious from the reference video:
 - the singer's name in Arabic script (`singerAr`)

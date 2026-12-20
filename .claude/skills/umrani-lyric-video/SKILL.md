@@ -115,7 +115,8 @@ Then:
 - Run `cutout.py` on the photo → `assets/singer_cut.png` (section 12).
 - Put the name in `lyrics.js` as `watermark`, **exactly** as the user typed it, underscores and all.
   The reference's own watermark is `Umrani_lovers`. Roboto renders ALL CAPS fine, so follow his
-  spelling; do not "tidy" it.
+  spelling; do not "tidy" it. The user's current watermark is **`Minahil Edits`** (it was
+  `AQSA EDITS` until December 2026) - use it unless he names another one for that video.
 
 If the user has no photo of the singer at all, you may crop one out of the reference video as a
 last resort — a 576 px source gives a visibly soft cut-out. **Tell him before you do it, and offer
