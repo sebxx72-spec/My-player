@@ -10,17 +10,19 @@ singer ka naam (title) likha hai.
 Har frame mein lyric band (y 300..360) ke roshan pixel gin kar naape gaye, phir
 jahan text badla wahan line todi. Waqt frame tak theek hai.
 
-## Jin alfaz par shak hai — user se fix karwana hai
+## Sudhar (user ne bataye)
 
-| # | Jo maine likha | Shak |
+- Sab waqt **1.00 s pehle** kar diye gaye. Title line (singer ka naam) nikal di:
+  pehli lyric ab 0.30 s par aati hai, title ke liye jagah nahi bachi.
+- Line 3: maine `قاتل` likha tha — asal lafz **`ڦاٽل`** hai. (576px ki video me
+  ڦ bilkul ق jaisa aur ٽ bilkul ت jaisa lagta hai.)
+- Line 4: `بہ` (U+06C1) ki jagah ab standard **`به`**.
+
+## Jin alfaz par abhi bhi shak hai
+
+| # | Jo likha hai | Shak |
 |---|---|---|
-| 4 | `هئي ڪجهه بہ ٿي ڇا بہ ٿي` | chautha lafz `ڇا` ya `چا`; `بہ` shayad `بہ`/`به` |
-| 8 | `هر سر وڃي پل وڃين` | pehla lafz saaf nahi — `هر` ya `هو`; `سر` alag lafz hai ya `سروڃي` ek hi |
-| 3 | `قاتل آهيان واه جو` | `واه` ya `واهه` |
-
-Baqi lines saaf parhi gayi hain.
-
-## Abhi kya baqi hai
-
-- `assets/singer_cut.png` — singer ki tasveer chahiye (user se).
-- Title line (singer ka naam, blink karne wali) — gane ka singer maloom nahi.
+| 8 | `هر سر وڃي پل وڃين` | pehla lafz saaf nahi — `هر` ya `هو`; `سر وڃي` alag hai ya `سروڃي` ek lafz |
+| 4 | `هئي ڪجهه به ٿي ڇا به ٿي` | `ڇا` ya `چا` |
+| 1 | `ها سانگو ناهي ساه جو` | `سانگو` ya `سانڳو` |
+| 3 | `ڦاٽل آهيان واه جو` | `واه` ya `واهه` |
