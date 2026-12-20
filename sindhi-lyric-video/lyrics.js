@@ -2,7 +2,7 @@
 // Spelling ghalat ho to yahin theek karo, phir dobara render karo.
 window.CONFIG = {
   singerAr: "شمن علي ميرالي",
-  singerEn: "Shaman Ali Mirali",
+  singerEn: "Asiya Edits",
   handle: "",            // apna TikTok handle yahan likho, e.g. "@meri_id" (khali = nahi dikhega)
   duration: 43.95,
 };
