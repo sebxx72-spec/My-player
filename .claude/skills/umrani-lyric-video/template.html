@@ -128,6 +128,8 @@ const els=L.map(l=>{const d=document.createElement('div');d.className='line';d.t
   const size = maxw>MAXW ? BASE*MAXW/maxw : BASE;
   for(const d of els) d.style.fontSize=size.toFixed(2)+'px';
 })();
+// Har line ki chaurai — wipe ki raftaar isi par chalti hai.
+const LW=els.map(d=>d.getBoundingClientRect().width);
 
 const gc=$('grain').getContext('2d');const grains=[];
 for(let k=0;k<6;k++){const im=gc.createImageData(540,540);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}grains.push(im)}
@@ -150,10 +152,17 @@ function leakAt(t){
   return d<0.05?ease((d+0.08)/0.13):1-easeIn((d-0.05)/0.37);
 }
 
-// reference ka lyric animation: ~0.50s narmi se aana, ~0.45s jaana
-const IN=0.50, OUT=0.45;
-// reference ka title blink: 0.567s on, 0.40s off
+/* Reference ka lyric animation: fade NAHI — daayen se baayen "typing" wipe.
+   Naap (576px reference, line 4): daayan kinara x=453 par jama rehta hai,
+   baayan kinara f261..f274 me 453 -> 196 jaata hai. Yani 257 px / 13 frames
+   = 19.8 px/frame = 593 px/s. 1080 canvas par: 593 x 1.875 = ~1112 px/s.
+   Jaate waqt wahi wipe ulta chalta hai: f413..f427 me 196 -> 453, usi raftaar par.
+   Raftaar sabit hai, waqt nahi — isliye lambi line ko zyada waqt lagta hai.
+   Wipe ka kinara narm hai, takreeban 55px (1080 par).                        */
+const SPEED=1100, SOFT=55;
+// reference ka title blink: 0.567s on, 0.40s off (title wipe nahi karta, sirf blink)
 const BON=0.567, BOFF=0.400;
+function wipeDur(w){ return Math.min(0.80, Math.max(0.18, (w+SOFT)/SPEED)); }
 
 window.renderFrame=function(t){
   $('stage').style.transform=`scale(${1+0.025*(t/C.duration)})`;
@@ -166,16 +175,26 @@ window.renderFrame=function(t){
   drawFx(t);
 
   L.forEach((l,i)=>{
-    const el=els[i];
-    if(t<l.s-0.01||t>l.e+OUT){el.style.opacity=0;return}
-    const pi=ease((t-l.s)/IN), po=easeIn((t-l.e)/OUT);
-    let op=pi*(1-po);
-    if(l.title){
+    const el=els[i], w=LW[i], D=wipeDur(w), pmax=w+SOFT;
+
+    if(l.title){                       // title: wipe nahi, sirf blink
+      el.style.webkitMaskImage='none'; el.style.maskImage='none';
+      if(t<l.s||t>l.e){el.style.opacity=0;return}
       const ph=(t-l.s)%(BON+BOFF);
-      op*= ph<BON ? 1 : 0;
+      el.style.opacity = ph<BON ? 1 : 0;
+      return;
     }
-    el.style.opacity=op.toFixed(3);
-    el.style.filter=`blur(${((1-pi)*8+po*8).toFixed(2)}px)`;
+
+    const tout=l.e-D;                  // jaane ka wipe `e` par khatam hota hai
+    if(t<l.s||t>l.e){el.style.opacity=0;return}
+    let pr;
+    if(t<l.s+D)      pr=(t-l.s)/D;     // daayen se baayen khulta hai
+    else if(t>=tout) pr=(l.e-t)/D;     // wapas daayen ki taraf band hota hai
+    else             pr=1;
+    const p=pmax*clamp(pr), a=Math.max(0,p-SOFT);
+    const g=`linear-gradient(to left,#000 0px,#000 ${a.toFixed(1)}px,transparent ${p.toFixed(1)}px)`;
+    el.style.opacity=1;
+    el.style.webkitMaskImage=g; el.style.maskImage=g;
   });
 
   // emoji aur watermark: pehli line ke saath aate, aakhri ke saath jaate hain

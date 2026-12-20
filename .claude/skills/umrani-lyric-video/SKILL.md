@@ -310,8 +310,9 @@ the single thing the user has rejected most often.
 
 | Effect | Behaviour | Where it comes from |
 |---|---|---|
-| **Lyric in** | 0.50 s, cubic ease-out. opacity 0 → 1, blur 8 px → 0. | measured: the reference's bright-pixel count ramps over ~16 frames |
-| **Lyric out** | 0.45 s, quadratic ease-in. opacity 1 → 0, blur 0 → 8 px. | measured: ~13 frames |
+| **Lyric in** | **A typing wipe, not a fade.** The line's right edge is fixed; a soft-edged mask sweeps right → left and uncovers the text letter by letter at a **constant 1100 px/s**, with a **55 px** soft leading edge. A long line therefore takes longer than a short one. | measured on the reference, line 4: the right edge stays at x = 453 while the left edge runs 453 → 196 over frames 261–274 — 257 px in 13 frames = 19.8 px/frame = 593 px/s at 576, i.e. 1112 px/s at 1080 |
+| **Lyric out** | The same wipe, reversed: the mask sweeps back left → right at the same speed, so the line un-types toward its own start and is gone exactly at `e`. | measured: frames 413–427, 196 → 453, same speed |
+| **Title line** | Does **not** wipe. It appears whole and blinks. | measured: frame 0 is already at full brightness |
 | **Opening title** | Blinks for its whole length: **0.567 s on, 0.400 s off**, repeating, on top of the normal fade in / out. | measured: on-runs at 0.20–0.77, 1.17–1.73, 2.10–2.70, 3.07–3.67 s |
 | **Warm light leak** | Fires at **t = 1.03 s and every 5 s after** (1.03, 6.03, 11.03, 16.03, 21.03 …), independent of the beat. 0.13 s rise, 0.37 s fall, peak opacity **0.95**. The whole frame washes warm orange for about a third of a second. This is the most recognisable thing in the style. | user's own style |
 | **Left edge light** | `0.05 + 0.02·sin(2.3t) + 0.015·sin(5.7t + 1.3)` **plus 0.90 × the leak value**. So it is nearly invisible on its own and only really appears during the flash. **Do not make it a constant glow.** | user's own style |
@@ -330,7 +331,8 @@ the single thing the user has rejected most often.
 4. `fire.opacity = 0.05 + 0.02·sin(2.3t) + 0.015·sin(5.7t+1.3) + 0.90·lk`;
    `fire.transform = scaleX(1 + 0.14·sin(1.7t+0.6))`
 5. redraw the 55 gold specks for time `t`
-6. for each lyric line: opacity and blur from its own `s`/`e`; if `title`, multiply by the blink
+6. for each lyric line: a `linear-gradient(to left, …)` mask whose boundary comes from its own
+   `s`/`e` and its own width; a `title` line gets no mask, only the blink
 7. `emTop`, `emBot`, `wmName` opacity = the shared in/out curve
 8. `grain` ← noise frame `floor(30t) % 6`
 9. `black.opacity = max(1 − ease(t/0.5), easeIn((t − (duration−0.55))/0.55))`
@@ -454,6 +456,8 @@ the face; he cannot accidentally change the layout.
 | Emoji are empty boxes | no colour emoji font | `apt install fonts-noto-color-emoji` |
 | Arabic renders as separate letters or boxes | the woff2 did not load | check the `@font-face` path; never open the template with `setContent` |
 | Lines come out different sizes | somebody sized them individually | restore the one-size block in section 10 |
+| Lyrics fade instead of typing in | the mask was replaced by an opacity/blur tween | the reveal is a `linear-gradient(to left)` mask at 1100 px/s, section 11 |
+| A line still on screen when the next starts | `e` is the moment the un-type **finishes**, not when it starts | give the next line an `s` at or after the previous `e` |
 | Text sits in the middle of the frame | somebody "centred" it | it belongs at x 0.572 — right of centre, by measurement |
 | The whole frame is orange in a still | you caught a warm flash (1.03 + 5k s) | that is correct; pick another time too |
 | Render is slow | too few workers | `node render.js 0 <dur> out.mp4 3` |

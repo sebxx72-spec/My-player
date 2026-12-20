@@ -6,6 +6,8 @@ Style: `.claude/skills/umrani-lyric-video`. Sirf lyrics badli hain.
 Font: Scheherazade New 400 @ 44px. Watermark: AQSA EDITS, Roboto 24px. Emoji 33px / 14px.
 Poora text column 60px daayen shift kiya gaya hai taake lyrics Umrani ki topi par na chadhein.
 
+Lyric animation: reference wala typing wipe (1100 px/s, 55px narm kinara).
+
 Topi cut-out me x 78..376 (canvas par) hai. Sab se lambi line "ڪجهه پنهنجن جو هٿ شامل آ"
 11.396 em chaudi hai -> 44px par 501px -> markaz 678 -> baayan kinara 427. Clearance 51px.
 Agar aur bara font chahiye to limit 48px hai (us se aage line topi ko chhoo legi).
