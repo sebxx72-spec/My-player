@@ -99,7 +99,15 @@ function rnd(i){const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s
 
 const box=$('lyricBox');
 const els=L.map(l=>{const d=document.createElement('div');d.className='line'+(l.title?' title':'')+(l.cta?' cta':'');d.textContent=l.t;box.appendChild(d);
-  const w=d.getBoundingClientRect().width;if(w>590)d.style.fontSize=(84*590/w)+'px';d.style.opacity=0;return d});
+  return d});
+// Sab lines ka font size EK hi hota hai: sab se chaudi line ke hisaab se tay hota hai,
+// taake chhoti line bari aur lambi line chhoti na lage.
+(function(){
+  const BASE=84, MAXW=590;
+  let maxw=0; for(const d of els) maxw=Math.max(maxw, d.getBoundingClientRect().width);
+  const size = maxw>MAXW ? BASE*MAXW/maxw : BASE;
+  for(const d of els){ d.style.fontSize=size.toFixed(2)+'px'; d.style.opacity=0; }
+})();
 
 const gc=$('grain').getContext('2d');const grains=[];
 for(let k=0;k<6;k++){const im=gc.createImageData(540,540);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}grains.push(im)}
