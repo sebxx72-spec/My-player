@@ -272,6 +272,12 @@ word it stands for. On the song this was built from, that gave **7 of 9 lines ex
 What it cannot fix: a word the model **mis-heard**. It wrote `साइब` where the singer sang `سانگو`,
 and no amount of care turns one into the other. So:
 
+- **A word that lasts several seconds is not a word.** When the singer holds a note, Whisper still
+  has to name it, and it names it wrongly — on `lyric-video-07` it reported `ਧਾਗਾ` for a 5.6-second
+  melisma where the singer was in fact repeating the previous line. Any word whose `end - start` is
+  over about 1.5 s is a sustained note: do not trust what it says there. Look at what the song
+  repeats, and ask the user.
+
 - Where two sources exist, use both. On-screen text (Sindhi **or Roman** — TikTok karaoke edits often
   print Roman) gives the spelling; Whisper gives the timing. Together they are close to exact.
 - Where only the audio exists, write your best Sindhi and **list every line you are unsure of** for

@@ -25,6 +25,14 @@ Whisper Devanagari/Gurmukhi me likhta hai; maine Sindhi script me likha.
 Waqt poora whisper ke lafzon ka hai (gaane ki awaz), screen ka nahi —
 kyunki screen par kuch tha hi nahi.
 
+## Aakhri line — meri galti
+
+27.68 s par maine `ڌاڳا پڙهائي پاتا گهڻا` likha tha, kyunki Whisper ne wahan
+`ਧਾਗਾ` suna tha (5.6 second lamba!). User ne suna ke wahan gaane wala
+`دل جو مريض ڪري` **dobara** gaa raha hai. Sabaq: jab awaz lambi kheenchi jaye
+(melisma), Whisper usey kisi bhi lafz ka naam de deta hai. Ek lafz jo 5 second
+chale, us par bharosa mat karo.
+
 ## Jin par shak hai
 
 | Jo likha | Shak |
