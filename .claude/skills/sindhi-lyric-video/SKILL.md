@@ -88,9 +88,9 @@ resort — but tell them first that it will look soft, and ask them to send a be
 
 ## STEP 1 — Read the lyrics off the reference video
 
-You **cannot** hear a song and transcribe it. You read the lyrics that are already printed on the
-reference video's screen, frame by frame. That is the only reliable source. If the reference video has
-no on-screen lyrics, stop and ask the user to type the lyrics out.
+The lyrics printed on the reference video's screen are the best source: read them frame by frame.
+If the reference has none, you can still do the job — see **STEP 1b** below, which listens to the
+song with a local speech model. Only ask the user to type the lyrics out if both of those fail.
 
 ```bash
 # 1. video ki malumat
@@ -117,6 +117,92 @@ Repeat lines really do repeat in these songs. Do not merge them; keep each repet
 Tell the user plainly that you read the spelling off a low-resolution screen and they should check it,
 especially unusual Sindhi letters (ڙ ٽ ڻ ھ ۾ ڪ).
 
+## STEP 1b — When the reference has no Sindhi text, listen to it
+
+Earlier versions of this skill said a song cannot be transcribed. That is no longer true. A local,
+free speech model does most of the work, and **you** fix its spelling.
+
+```bash
+pip install -q faster-whisper
+export HF_HUB_DISABLE_XET=1          # zaroori: xet wala host band hai, iske baghair download fail hota hai
+ffmpeg -v error -i assets/song.wav -ac 1 -ar 16000 -y /tmp/s16.wav
+```
+
+```python
+import os, wave, numpy as np
+os.environ["HF_HUB_DISABLE_XET"] = "1"
+from faster_whisper import WhisperModel
+w = wave.open('/tmp/s16.wav')
+a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+m = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=4)
+segs, info = m.transcribe(a, language="sd", beam_size=5, vad_filter=False,
+                          condition_on_previous_text=False, word_timestamps=True)
+for s in segs:
+    for wd in s.words:
+        print(f"{wd.start:6.2f} {wd.end:6.2f}  {wd.word}")
+```
+
+Three things that are not obvious and cost an hour each to find out:
+
+- **`vad_filter=False`.** With VAD on, a live recording with a loud crowd returns *nothing at all* —
+  the filter decides there is no speech. Leave it off.
+- **Pass the samples, not the path.** `m.transcribe("file.wav")` crashes on this box
+  (`av.open() got an unexpected keyword argument 'metadata_errors'`). Decode with ffmpeg and hand it
+  the numpy array.
+- **`language="sd"` returns Devanagari**, not Arabic script, e.g. `मा साइब नाही साह जो`. That is
+  normal. `language="ur"` returns the single word `موسیقی`, and auto-detect lands on English —
+  neither is usable. Keep `sd`.
+
+First run downloads ~3 GB and takes about two minutes; after that a 25-second song takes ~35 s.
+
+### Turning Devanagari into Sindhi
+
+This part is yours, not the model's. Read the Devanagari out loud in your head and write the Sindhi
+word it stands for. On the song this was built from, that gave **7 of 9 lines exactly right**:
+
+| Whisper | What it is |
+|---|---|
+| असर आहे अलाह जो | آسرو آهي الله جو |
+| पाथल आहा वाह जो | ڦاٿل آهيان واه جو |
+| आर देवी तुस | يار ڏي ويندس |
+| महुब समल तुस | محبوب سان ملندس |
+| एसर वन्ये भल्वन्ये | هر سر وڃي پل وڃين |
+
+What it cannot fix: a word the model **mis-heard**. It wrote `साइब` where the singer sang `سانگو`,
+and no amount of care turns one into the other. So:
+
+- Where two sources exist, use both. On-screen text (Sindhi **or Roman** — TikTok karaoke edits often
+  print Roman) gives the spelling; Whisper gives the timing. Together they are close to exact.
+- Where only the audio exists, write your best Sindhi and **list every line you are unsure of** for
+  the user, with the alternatives. He is a native speaker; fixing two lines costs him nothing,
+  finding a wrong word in a finished video costs him a repost.
+
+### Timing from the audio
+
+`word_timestamps=True` gives every word's start and end. A lyric line's `s` is its first word's
+start, `e` is its last word's end. Whisper's word starts sit slightly before the on-screen text of
+the same line (the text follows the voice), so **do not mix the two sources for one line** — take all
+timings from one or the other, and if the reference has printed lyrics, take them from the reference.
+
+## STEP 1c — Cut a platform outro by measuring, not guessing
+
+TikTok appends its own watermark jingle. Find it in the energy profile instead of eyeballing the
+contact sheet:
+
+```python
+import wave, numpy as np
+w = wave.open('/tmp/s16.wav'); sr = 16000
+a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float)
+win = int(sr * 0.1)
+e = np.array([np.abs(a[i:i+win]).mean() for i in range(0, len(a)-win, win)]); e /= e.max()
+for i, v in enumerate(e): print(round(i*0.1, 1), round(float(v), 3))
+```
+
+The jingle shows as **a short silence, then a loud burst, then silence to the end** — e.g. song to
+19.10, nothing 19.10-19.30, jingle 19.30-20.10, nothing after. Cut at the start of the silence
+(19.10) and use that same number as `duration` in `lyrics.js`. A song that simply fades out has no
+such gap; do not cut it.
+
 ## STEP 2 — Take the audio
 
 ```bash
@@ -125,8 +211,8 @@ ffmpeg -v error -y -i "$V" -t <duration> -vn -ac 2 -ar 44100 \
   -af "afade=t=out:st=<duration-1.05>:d=1.05" assets/song.wav
 ```
 
-Cut off any platform outro at the end (TikTok's own ending is usually the last ~4 seconds — check the
-contact sheet). `duration` in `lyrics.js` must match the length you cut.
+Cut off any platform outro at the end — measure it as in STEP 1c instead of guessing from the
+contact sheet. `duration` in `lyrics.js` must match the length you cut.
 
 Warn the user: the audio is the original copyrighted recording. For TikTok it is safer to upload the
 video muted and add the same song from TikTok's own sound library.
@@ -293,8 +379,9 @@ hair cut off, a halo of old background, or a missing hand. If the edge is bad, t
   a size or an effect without being asked is a mistake, even if you think it looks better.
 - **Ask for the watermark name first.** Do not ship a video with a placeholder or someone else's name.
 - **Show stills before rendering.** Always.
-- **Never claim you transcribed audio.** You read the lyrics off the screen. Say so, and ask the user
-  to check the spelling.
+- **Say where each word came from.** On-screen text, the speech model, or both. Never present a
+  machine transcription as if you had read it. List the words you are unsure about and ask the user
+  to check them.
 - **Be honest about the photo quality.** A cut-out taken from a low-resolution reference video will be
   soft; say so and offer to redo it from a better source image.
 - **Mention the music rights** once: the audio is the original recording.

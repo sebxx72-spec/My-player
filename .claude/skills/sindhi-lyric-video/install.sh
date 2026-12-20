@@ -50,6 +50,14 @@ chk "playwright + chromium" \
     "node -e \"require('playwright').chromium.executablePath()\"" \
     "npm i playwright && npx playwright install chromium"
 chk "rembg + pillow"    "python3 -c 'import rembg, PIL'"                   "pip install \"rembg[cpu]\" pillow"
+# Sirf tab chahiye jab reference par lyrics likhi hui na hon (SKILL.md STEP 1b).
+# Nahi hai to kaam ruke ga nahi — bas gaana sun kar lyrics nahi ban payengi.
+if python3 -c 'import faster_whisper' 2>/dev/null; then
+  echo "  [hai]   faster-whisper (gaana sun kar lyrics ke liye)"
+else
+  echo "  [nahi]  faster-whisper (sirf tab chahiye jab reference par lyrics na hon)"
+  echo "          pip install faster-whisper   # aur chalate waqt: export HF_HUB_DISABLE_XET=1"
+fi
 
 echo
 if [ "$MISS" = "0" ]; then
