@@ -54,9 +54,9 @@ The user has **two** locked styles. Picking the wrong one is the most common mis
 | | **Umrani skill** (this one) | `sindhi-lyric-video` (Style A) |
 |---|---|---|
 | Cut-outs | **one** — the singer, bottom left, 580 px | two — singer bottom left + girl top right, 500 px each |
-| Lyric font | **Noto Naskh Arabic 700, 37 px** | Scheherazade New 400, 84 px |
-| Lyric position | **right of centre**, x 0.572 | left side, x ≈ 0.29 |
-| Watermark | **Roboto 400, 21 px, plain white** | Great Vibes 34 px, cream, with the singer's Sindhi name above it |
+| Lyric font | **Scheherazade New 600, 52 px** | Scheherazade New 400, 84 px |
+| Lyric position | **centre (500, 456)** — above the cap, clear of TikTok's icons | left side, x ≈ 0.29 |
+| Watermark | **Roboto 400, 24 px, plain white** | Great Vibes 34 px, cream, with the singer's Sindhi name above it |
 | Emoji | **two rows** | none |
 | Background, lighting, effects | identical | identical |
 
@@ -281,21 +281,42 @@ The reference was **576 × 576**, so every measured position below is *reference
 | 5 | **Left edge light** | warm bar down the left, `left:0; top:0; width:210px; height:1080px`, `mix-blend-mode:screen`, `linear-gradient(to right, rgba(255,132,44,.95), rgba(226,96,32,.40) 40%, transparent 100%)`, masked soft top and bottom (`linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent)`). Also scales horizontally: `scaleX(1 + 0.14·sin(1.7t + 0.6))`. |
 | 6 | **Gold dust** | 55 specks on a canvas, drifting upward, each with its own speed (12–38 px/s), a slow sideways sway (±18 px), and a twinkle. Colour `rgba(255, 215–250, 160, 0.45 × twinkle)`, radius 1–3.2 px. **Positions come from a hash of the index, never `Math.random()` per frame** — that is what makes re-renders identical. |
 | 7 | **Singer cut-out** | `left:0; bottom:0; height:580px; width:auto`. Background removed, no frame, no border, no bottom fade, **no zoom**. Filter `contrast(1.03) saturate(1.02) drop-shadow(0 0 24px rgba(0,0,0,.65))`. Reference: he sits at x 0 and is 0.538 of the frame tall → 580 px. |
-| 8 | **Top emoji row** | centred at **x 0.4497, y 0.3924**. Noto Color Emoji **28.5 px**, `filter: drop-shadow(0 2px 6px rgba(0,0,0,.85))`. CSS box: `left:136px; top:399px; width:700px; height:50px`, flex-centred. **It is deliberately left of the lyric centre** — that is where the reference's editor put it. Do not "align" it. |
-| 9 | **Lyrics** | centred at **x 0.572, y 0.487**. Noto Naskh Arabic **700, 37 px**, white, `direction:rtl`, `line-height:1.4`, `white-space:nowrap`, `text-align:center`, `text-shadow: 0 0 10px rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.95)`. CSS box: `left:268px; top:426px; width:700px; height:200px`, flex-centred, lines stacked absolutely inside it. |
-| 10 | **Watermark name** | centred at **x 0.5764, y 0.5677**. Roboto **400, 21 px**, pure white, `text-shadow: 0 1px 4px rgba(0,0,0,.95)`. CSS box: `left:272px; top:593px; width:700px; height:40px`, flex-centred. Plain and small — no glow, no script face, no letter-spacing. |
-| 11 | **Bottom emoji row** | centred at **x 0.5755, y 0.5894**. Noto Color Emoji **12 px**, `filter: drop-shadow(0 1px 3px rgba(0,0,0,.9))`. CSS box: `left:271px; top:622px; width:700px; height:30px`, flex-centred. It sits only **18 px** below the name. That gap is measured; do not open it up. |
+| 8 | **Top emoji row** | Noto Color Emoji **39 px**, `drop-shadow(0 2px 6px rgba(0,0,0,.85))`. CSS box `left:18px; top:326px; width:700px; height:50px`, flex-centred → centre **(368, 351)**. It sits left of the lyric centre — that is where the reference's editor put it. Do not "align" it. |
+| 9 | **Lyrics** | **Scheherazade New 600, 52 px** with `-webkit-text-stroke:0.35px #fff`, white, `direction:rtl`, `line-height:1.4`, `white-space:nowrap`, `text-align:center`, `text-shadow: 0 0 10px rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.95)`. CSS box `left:150px; top:356px; width:700px; height:200px`, flex-centred → centre **(500, 456)**; lines stacked absolutely inside it. |
+| 10 | **Watermark name** | Roboto **400, 28 px**, pure white, `text-shadow: 0 1px 4px rgba(0,0,0,.95)`. CSS box `left:154px; top:523px; width:700px; height:40px` → centre **(504, 543)**. Plain — no glow, no script face, no letter-spacing. |
+| 11 | **Bottom emoji row** | Noto Color Emoji **17 px**, `drop-shadow(0 1px 3px rgba(0,0,0,.9))`. CSS box `left:153px; top:558px; width:700px; height:30px` → centre **(503, 573)**, 30 px under the name. |
+
+### Why the text column sits where it does
+
+The reference put its text at x 0.572, y 0.487. Two measured constraints moved it:
+
+- **The cap.** The cut-out at `height:580px` is 483 px wide and its cap occupies
+  **x 78-376, y 503-674** on the canvas. Lyrics at y 0.487 ran straight into it.
+- **TikTok's right-hand icons.** Profile, comment and share sit over the right of the frame.
+  Text that reaches into them gets covered, and the user has had videos fail to reach For You
+  because of it.
+
+- **The dots.** At 44 px the two dots under a final ي are one or two pixels and read as missing on a
+  phone. They are part of the glyph - no font feature, `locl` or language tag changes this; only size
+  and weight do.
+
+So the whole column - top emoji, lyrics, watermark, bottom emoji - is one block, moved **178 px
+left and 70 px up** from the reference position, and the type went **44 px → 52 px** (the emoji and
+the watermark grew with it, 33→39, 24→28, 14→17, so the proportions hold). The lyrics now pass
+**above** the cap (glyphs land at y ~426-486; the cut-out starts at y 503) and the longest line
+(623 px at 52 px) ends at x ≈ 812, leaving **~268 px** clear on the right. If you must move the block, move **all four** parts together and re-check both
+numbers.
 | 12 | **Film grain** | 540 × 540 noise canvas scaled to 1080 × 1080, `mix-blend-mode:overlay`, `opacity:.17`. Six noise frames made once, cycled at 30 fps (`grains[floor(t*30) % 6]`). |
 | 13 | **Vignette** | `radial-gradient(92% 82% at 50% 48%, transparent 55%, rgba(0,0,0,.7) 100%)` |
 | 14 | **Black** | the fades in and out. |
 
 ### The uniform lyric size
 
-All lines get **one** size. The widest line is measured first; if it passes **660 px**, *every* line
+All lines get **one** size. The widest line is measured first; if it passes **640 px**, *every* line
 shrinks by the same factor:
 
 ```js
-const BASE = 37, MAXW = 660;
+const BASE = 52, MAXW = 640;
 let maxw = 0; for (const d of els) maxw = Math.max(maxw, d.getBoundingClientRect().width);
 const size = maxw > MAXW ? BASE * MAXW / maxw : BASE;
 for (const d of els) d.style.fontSize = size.toFixed(2) + 'px';
@@ -350,8 +371,8 @@ break both.
 
 | Use | Font | Why this one |
 |---|---|---|
-| Lyrics | **Noto Naskh Arabic 700** | Found by pixel-matching **55** Arabic font/weight combinations against the reference's own frames: shift-tolerant IoU **0.354**, rendered width ratio **0.99**. |
-| Watermark name | **Roboto 400** | The reference's watermark is a plain grotesque, not a script face. Its width/height ratio is **7.67**; Roboto's is **7.47**. Nothing script-like fits. |
+| Lyrics | **Scheherazade New 600** | The user chose this face from his other skill. **Weight 600, not 400**: at 44 px on a dark background 400's dots (final ي, ن, ڄ) are two or three pixels and vanish - the user reported exactly that, twice. Weight **600 at 52 px**, plus a 0.35 px text-stroke, is what finally made them read. Pixel-matching the original reference had picked Noto Naskh Arabic 700 (table below); the user overrode that choice, so the table is kept only as the record of how the match was done. |
+| Watermark name | **Roboto 400, 24 px** | The reference's watermark is a plain grotesque, not a script face. Its width/height ratio is **7.67**; Roboto's is **7.47**. Nothing script-like fits. |
 | Emoji | **Noto Color Emoji** (system font) | Not bundled — the file is ~10 MB. Ubuntu: `apt install fonts-noto-color-emoji`. Without it the emoji render as empty boxes. `verify.sh` checks for it. |
 
 ### The pixel-match result, in full
@@ -390,8 +411,8 @@ Noto Kufi and Gulzar all scored worse. Do not use them in this style.**
 
 | Row | Emoji | Codepoints | Size | Centre |
 |---|---|---|---|---|
-| Top | 🥹 ❤️‍🩹 🎧 | `U+1F979`, `U+2764 U+FE0F U+200D U+1FA79`, `U+1F3A7` | 28.5 px | x 0.4497, y 0.3924 |
-| Bottom | ❤️ 🦋 🥰 🌸 | `U+2764 U+FE0F`, `U+1F98B`, `U+1F970`, `U+1F338` | 12 px | x 0.5755, y 0.5894 |
+| Top | 🥹 ❤️‍🩹 🎧 | `U+1F979`, `U+2764 U+FE0F U+200D U+1FA79`, `U+1F3A7` | 33 px | (446, 354) |
+| Bottom | ❤️ 🦋 🥰 🌸 | `U+2764 U+FE0F`, `U+1F98B`, `U+1F970`, `U+1F338` | 14 px | (581, 570) |
 
 The second one is **mending heart** ❤️‍🩹 (a red heart with a white bandage), not a plain heart —
 it is a ZWJ sequence, so keep the `U+200D`.
@@ -458,7 +479,9 @@ the face; he cannot accidentally change the layout.
 | Lines come out different sizes | somebody sized them individually | restore the one-size block in section 10 |
 | Lyrics fade instead of typing in | the mask was replaced by an opacity/blur tween | the reveal is a `linear-gradient(to left)` mask at 1100 px/s, section 11 |
 | A line still on screen when the next starts | `e` is the moment the un-type **finishes**, not when it starts | give the next line an `s` at or after the previous `e` |
-| Text sits in the middle of the frame | somebody "centred" it | it belongs at x 0.572 — right of centre, by measurement |
+| Text sits in the middle of the frame | somebody "centred" it | its centre is (578, 456); see "Why the text column sits where it does" |
+| Dots on ي, ن, ڄ look missing in the finished mp4 | the dots are tiny below ~48 px | weight **600**, size **52 px**, `-webkit-text-stroke:0.35px`. Do NOT chase it with `lang="sd"`, `locl` or another font: it was tested, every Arabic face does the same, only size and weight help |
+| Lyrics hidden behind TikTok's buttons | the text column was moved right | the longest line must end by x ≈ 815 |
 | The whole frame is orange in a still | you caught a warm flash (1.03 + 5k s) | that is correct; pick another time too |
 | Render is slow | too few workers | `node render.js 0 <dur> out.mp4 3` |
 | `render.js` exits with RUKO | the cut-out or the watermark name is missing | that guard is deliberate; supply them |
@@ -482,7 +505,7 @@ minute.
 | `stills.js` | a few preview frames. `node stills.js 1 5 11 17` |
 | `verify.sh` | post-render check, 17 tests. `bash verify.sh out/video.mp4` |
 | `cutout.py` | background removal + framing |
-| `assets/fonts/` | Noto Naskh Arabic 700, Roboto 400 — the only bundled assets |
+| `assets/fonts/` | Scheherazade New 400 + 600, Roboto 400 — the only bundled assets |
 | `assets/singer_cut.png` | **you create this** from the singer's photo (step 0) |
 | `assets/song.wav` | **you create this** from the reference video (step 2) |
 
