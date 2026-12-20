@@ -40,8 +40,8 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
 
 /* ---------- Upar wali emoji qatar ----------
    reference: markaz x 0.4497, y 0.3924 ; emoji ki oonchai 17/576       */
-#emTop{left:136px;top:399px;width:700px;height:50px;
-  font:28.5px/1 "Noto Color Emoji";letter-spacing:0;
+#emTop{left:196px;top:399px;width:700px;height:50px;
+  font:33px/1 "Noto Color Emoji";letter-spacing:0;
   filter:drop-shadow(0 2px 6px rgba(0,0,0,.85))}
 
 /* ---------- Lyrics ----------
@@ -49,20 +49,20 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
    Font Shaman wali skill ka (Scheherazade New), size wahi jo Umrani me thi:
    Scheherazade per px thora bara chhapta hai (alif 71 vs 67, "سم" 79 vs 69,
    line ki chaurai 1135 vs 1089), isliye 37px Naskh ke barabar 35px Sch hai.  */
-#lyricBox{left:268px;top:426px;width:700px;height:200px}
+#lyricBox{left:328px;top:426px;width:700px;height:200px}
 .line{position:absolute;direction:rtl;white-space:nowrap;text-align:center;
-  font:400 38px/1.4 Sch;color:#fff;
+  font:400 44px/1.4 Sch;color:#fff;
   text-shadow:0 0 10px rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.95)}
 
 /* ---------- Watermark naam ----------
    reference: markaz x 0.5764, y 0.5677 ; oonchai 9/576 -> ~21px        */
-#wmName{left:272px;top:593px;width:700px;height:40px;
-  font:400 21px/1 Sans;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95)}
+#wmName{left:332px;top:593px;width:700px;height:40px;
+  font:400 24px/1 Sans;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95)}
 
 /* ---------- Neeche wali emoji qatar ----------
    reference: markaz x 0.5755, y 0.5894 ; oonchai 8/576 -> 12px         */
-#emBot{left:271px;top:622px;width:700px;height:30px;
-  font:12px/1 "Noto Color Emoji";filter:drop-shadow(0 1px 3px rgba(0,0,0,.9))}
+#emBot{left:331px;top:625px;width:700px;height:30px;
+  font:14px/1 "Noto Color Emoji";filter:drop-shadow(0 1px 3px rgba(0,0,0,.9))}
 </style>
 </head>
 <body>
@@ -123,7 +123,7 @@ const els=L.map(l=>{const d=document.createElement('div');d.className='line';d.t
   d.style.opacity=0;box.appendChild(d);return d});
 // Sab lines ka font size EK hi — sab se chaudi line ke hisaab se.
 (function(){
-  const BASE=38, MAXW=660;
+  const BASE=44, MAXW=556;
   let maxw=0; for(const d of els) maxw=Math.max(maxw,d.getBoundingClientRect().width);
   const size = maxw>MAXW ? BASE*MAXW/maxw : BASE;
   for(const d of els) d.style.fontSize=size.toFixed(2)+'px';
