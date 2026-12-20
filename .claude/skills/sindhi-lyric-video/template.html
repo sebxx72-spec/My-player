@@ -10,16 +10,22 @@
 html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
 #stage{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
 .abs{position:absolute}
-#bg{inset:0;background:radial-gradient(110% 80% at 28% 28%,#2a0d12 0%,#160a0e 52%,#07060a 100%)}
-#bgRed{inset:0;background:radial-gradient(70% 60% at 86% 80%,rgba(120,18,22,.5),transparent 70%)}
-#ajrakBg{left:-150px;top:-150px;opacity:.10;mix-blend-mode:screen}
+#bg{inset:0;background:radial-gradient(110% 80% at 28% 28%,#2b2119 0%,#15100c 52%,#070505 100%)}
+#bgRed{inset:0;background:radial-gradient(70% 60% at 86% 80%,rgba(150,84,36,.50),transparent 70%)}
+/* Ajrak pattern ki jagah halka dhuan - user ne khud ye design chuna (Dec 2026).
+   Teen naram roshni ke dhabbe, screen blend par; patroon koi nahi. */
+#haze{left:-60px;top:-60px;right:-60px;bottom:-60px;mix-blend-mode:screen;opacity:.42;
+  background:
+    radial-gradient(38% 26% at 22% 72%,rgba(214,140,70,.55),transparent 70%),
+    radial-gradient(44% 30% at 72% 40%,rgba(120,80,50,.45),transparent 72%),
+    radial-gradient(30% 22% at 50% 92%,rgba(255,180,110,.35),transparent 70%)}
 /* original jaisa warm light leak, har 5 sec */
 #leak{inset:0;mix-blend-mode:screen;opacity:0;
-  background:linear-gradient(100deg,#d9622b 0%,#e8943f 32%,#efc26a 62%,#f3d68a 100%)}
+  background:linear-gradient(100deg,#b4652c 0%,#d08a44 32%,#e8bd80 62%,#f6e2bd 100%)}
 #fx{inset:0}
 /* baayen kinare se garam roshni (reference video jaisi) */
 #fire{left:0;top:0;width:210px;height:1080px;mix-blend-mode:screen;opacity:0;
-  background:linear-gradient(to right,rgba(255,132,44,.95),rgba(226,96,32,.40) 40%,transparent 100%);
+  background:linear-gradient(to right,rgba(255,164,84,.95),rgba(214,116,44,.40) 40%,transparent 100%);
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
   mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)}
 /* larki: upar daayen kone mein, cut-out */
@@ -48,7 +54,7 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
 <div id="stage">
   <div class="abs" id="bg"></div>
   <div class="abs" id="bgRed"></div>
-  <svg class="abs" id="ajrakBg" width="1380" height="1380"><rect width="100%" height="100%" fill="url(#ajrak)"/></svg>
+  <div class="abs" id="haze"></div>
   <div class="abs" id="leak"></div>
   <div class="abs" id="fire"></div>
   <canvas class="abs" id="fx" width="1080" height="1080"></canvas>
@@ -62,29 +68,6 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
   <div class="abs" id="black"></div>
 </div>
 
-<!-- Ajrak (Sindhi block-print) pattern, khud bana hua -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <g id="tile">
-      <rect width="120" height="120" fill="#7a1418"/>
-      <rect x="4" y="4" width="112" height="112" fill="none" stroke="#120a16" stroke-width="3"/>
-      <g transform="translate(60 60)">
-        <rect x="-34" y="-34" width="68" height="68" fill="#1c2152"/>
-        <rect x="-34" y="-34" width="68" height="68" fill="#1c2152" transform="rotate(45)"/>
-        <circle r="26" fill="#7a1418" stroke="#120a16" stroke-width="3"/>
-        <g fill="#f1e6cf">
-          <circle r="5"/>
-          <circle cx="0" cy="-16" r="3.2"/><circle cx="0" cy="16" r="3.2"/><circle cx="-16" cy="0" r="3.2"/><circle cx="16" cy="0" r="3.2"/>
-          <circle cx="11" cy="11" r="2.5"/><circle cx="-11" cy="11" r="2.5"/><circle cx="11" cy="-11" r="2.5"/><circle cx="-11" cy="-11" r="2.5"/>
-        </g>
-      </g>
-      <g fill="#f1e6cf"><circle cx="10" cy="10" r="3"/><circle cx="110" cy="10" r="3"/><circle cx="10" cy="110" r="3"/><circle cx="110" cy="110" r="3"/>
-        <circle cx="60" cy="8" r="2.2"/><circle cx="60" cy="112" r="2.2"/><circle cx="8" cy="60" r="2.2"/><circle cx="112" cy="60" r="2.2"/></g>
-    </g>
-    <pattern id="ajrak" width="120" height="120" patternUnits="userSpaceOnUse"><use href="#tile"/></pattern>
-    <pattern id="ajrakS" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="scale(.62)"><use href="#tile"/></pattern>
-  </defs>
-</svg>
 
 <script src="lyrics.js"></script>
 <script>
@@ -131,7 +114,7 @@ function leakAt(t){
 
 window.renderFrame=function(t){
   $('stage').style.transform=`scale(${1+0.025*(t/C.duration)})`;
-  $('ajrakBg').style.transform=`translate(${-(t*8)%120}px,${-(t*5)%120}px)`;
+  $('haze').style.transform=`translate(${(Math.sin(t*0.13)*26).toFixed(1)}px,${(Math.cos(t*0.11)*20).toFixed(1)}px)`;
   const lk=leakAt(t);
   $('leak').style.opacity=(0.95*lk).toFixed(3);
   // left light: reference mein sirf flash ke waqt aati hai, warna na ke barabar

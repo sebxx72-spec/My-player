@@ -272,18 +272,24 @@ If you are rebuilding this from scratch (no files), these numbers are the whole 
 
 ## Layers, back to front
 
-1. **Base gradient** — `radial-gradient(110% 80% at 28% 28%, #2a0d12 0%, #160a0e 52%, #07060a 100%)`
-2. **Red pool** — `radial-gradient(70% 60% at 86% 80%, rgba(120,18,22,.5), transparent 70%)`
-3. **Ajrak pattern** — a hand-built Sindhi block-print tile, 120×120, drawn as SVG (full code in
-   `template.html`, `<g id="tile">`). Colours: madder red `#7a1418`, indigo `#1c2152`, cream `#f1e6cf`,
-   near-black outline `#120a16`. Each tile is a square + 45°-rotated square + a central circle with a
-   cream rosette of dots, plus corner and edge dots. Rendered at `opacity:.10`,
-   `mix-blend-mode:screen`, and it **drifts slowly**: `translate(-(t*8)%120 px, -(t*5)%120 px)`.
-   There are **no borders or bands** at the top or bottom. The pattern covers the whole frame.
+The palette is **copper** and the background carries **no pattern**. Until December 2026 it was a
+maroon ground with a hand-drawn Ajrak block-print tile over it; the user shared this skill with
+someone else, so he picked a new look himself from rendered options to keep his videos distinct.
+**Do not put the Ajrak pattern back, and do not go back to maroon**, unless he asks.
+
+1. **Base gradient** — `radial-gradient(110% 80% at 28% 28%, #2b2119 0%, #15100c 52%, #070505 100%)`
+2. **Copper pool** — `radial-gradient(70% 60% at 86% 80%, rgba(150,84,36,.50), transparent 70%)`
+3. **Haze** — three soft light blobs, `mix-blend-mode:screen`, `opacity:.42`, inset 60 px past every
+   edge so the drift never shows a seam:
+   `radial-gradient(38% 26% at 22% 72%, rgba(214,140,70,.55), transparent 70%)`,
+   `radial-gradient(44% 30% at 72% 40%, rgba(120,80,50,.45), transparent 72%)`,
+   `radial-gradient(30% 22% at 50% 92%, rgba(255,180,110,.35), transparent 70%)`.
+   It **drifts slowly**: `translate(sin(t*0.13)*26 px, cos(t*0.11)*20 px)` — far slower than the old
+   pattern, because a blob that moves fast reads as a glitch. There are **no borders or bands**.
 4. **Light leak** — full-frame warm wash, `mix-blend-mode:screen`,
-   `linear-gradient(100deg, #d9622b 0%, #e8943f 32%, #efc26a 62%, #f3d68a 100%)`. Normally invisible.
+   `linear-gradient(100deg, #b4652c 0%, #d08a44 32%, #e8bd80 62%, #f6e2bd 100%)`. Normally invisible.
 5. **Left edge light** — a warm bar down the left side, 210 px wide, `mix-blend-mode:screen`,
-   `linear-gradient(to right, rgba(255,132,44,.95), rgba(226,96,32,.40) 40%, transparent)`,
+   `linear-gradient(to right, rgba(255,164,84,.95), rgba(214,116,44,.40) 40%, transparent)`,
    masked soft at top and bottom. Almost invisible on its own; it flares with the leak.
 6. **Gold dust** — 55 specks on a canvas, drifting upward, each with its own speed (12–38 px/s),
    a slow sideways sway, and a twinkle. Colour `rgba(255, 215–250, 160, ~0.45×twinkle)`.
@@ -352,7 +358,7 @@ is byte-identical on a re-run.
 
 ## Preparing the two cut-outs
 
-Both photos must have their background removed, so they sit on the Ajrak with no box, frame or edge.
+Both photos must have their background removed, so they sit on the haze with no box, frame or edge.
 
 ```bash
 python cutout.py singer.jpg assets/singer_cut.png --green build/singer_green.png
@@ -362,7 +368,7 @@ python cutout.py girl.jpg   assets/girl.png       --green build/girl_green.png
 `cutout.py` does three things, and all three matter for keeping the style identical:
 
 1. **Removes the background** with `rembg` (`u2net_human_seg`) and alpha matting, so the subject sits
-   on the Ajrak with no box, frame or edge. This also removes any watermark that was in the old
+   on the haze with no box, frame or edge. This also removes any watermark that was in the old
    background.
 2. **Normalises the framing.** Whatever the user sends — full body, wide shot, tight close-up,
    any aspect ratio — the result is cropped from the top of the subject to a fixed
@@ -417,7 +423,7 @@ All free, all local, no API keys. 4 CPU cores render 44 s in about 2 minutes.
 | `SKILL.md` | this |
 | `README.md` | install steps and a short overview, for the user |
 | `install.sh` | copies this folder into `.claude/skills/` and reports missing dependencies |
-| `template.html` | the whole renderer: layout, Ajrak SVG, effects, `renderFrame(t)` |
+| `template.html` | the whole renderer: layout, background, effects, `renderFrame(t)` |
 | `lyrics.js` | **the only file that changes per song** |
 | `render.js` | frames → mp4 with audio. `node render.js <start> <end> <out.mp4> [workers]` |
 | `stills.js` | a few preview frames. `node stills.js 2.5 8 20 38` |
