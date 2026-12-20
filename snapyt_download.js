@@ -1,0 +1,25 @@
+const { chromium } = require('playwright');
+const [vid, out] = process.argv.slice(2);
+(async () => {
+  const b = await chromium.launch({ proxy: { server: process.env.HTTPS_PROXY } });
+  const ctx = await b.newContext({ acceptDownloads: true });
+  const p = await ctx.newPage();
+  await p.goto('https://www.snapyt.app/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await p.fill('#video-url', 'https://www.youtube.com/watch?v=' + vid);
+  await p.click('button:has-text("Download")');
+  await p.waitForSelector('text=Prepare HD Download', { timeout: 60000 });
+  await p.waitForTimeout(2000);
+  const sels = await p.$$eval('select', els => els.map(e => ({id:e.id, opts:[...e.options].map(o=>[o.value,o.text])})));
+  console.log(JSON.stringify(sels));
+  const vs = sels.find(s => s.id === 'mux-video') || sels.find(s => s.opts.some(o => /p MP4/.test(o[1]) && !/Recommended/.test(o[1])) && s.id !== sels[0].id);
+  const as = sels.find(s => s.id === 'mux-audio');
+  const hp = o => +((o[1].match(/(\d{3,4})p MP4/)||[0,0])[1]);
+  const vbest = vs.opts.filter(o => hp(o) && hp(o) <= 1080).sort((a,b) => hp(b)-hp(a))[0];
+  const abest = as.opts.filter(o => /M4A/.test(o[1])).sort((a,b) => (+(b[1].match(/(\d+) kbps/)||[0,0])[1]) - (+(a[1].match(/(\d+) kbps/)||[0,0])[1]))[0];
+  console.log('pick', vs.id, vbest, as.id, abest);
+  await p.selectOption('#'+vs.id, vbest[0]); await p.selectOption('#'+as.id, abest[0]);
+  const dlP = p.waitForEvent('download', { timeout: 300000 });
+  await p.click('text=Prepare HD Download');
+  const dl = await dlP; await dl.saveAs(out); console.log('saved', dl.suggestedFilename());
+  await b.close();
+})().catch(e => { console.log('ERR', e.message); process.exit(1); });
