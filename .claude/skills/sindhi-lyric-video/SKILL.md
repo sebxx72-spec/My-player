@@ -151,6 +151,20 @@ ffmpeg -v error -y -i out/video.mp4 -c:v libx264 -crf 23 -preset slow -c:a copy 
 
 Show the user stills first, every time. Rendering 44 s takes about 2 minutes on 4 CPU cores.
 
+## STEP 5 — Verify before you hand it over
+
+```bash
+bash verify.sh out/video.mp4
+```
+
+It checks the output is 1080×1080 at 30 fps with audio, that its length matches `duration` in
+`lyrics.js`, that both cut-outs and the watermark name were actually set, that the lyric timings
+run forward and stay inside the duration, and that the template's key constants
+(`height:500px`, the watermark position, the lyric size, the canvas size) are untouched.
+
+If anything comes back `[GHALAT]`, fix it and render again. Do not give the user a video that
+fails this check, and do not edit `verify.sh` to make it pass.
+
 ---
 
 # THE LOCKED STYLE — exact specification
@@ -301,6 +315,7 @@ All free, all local, no API keys. 4 CPU cores render 44 s in about 2 minutes.
 | `lyrics.js` | **the only file that changes per song** |
 | `render.js` | frames → mp4 with audio. `node render.js <start> <end> <out.mp4> [workers]` |
 | `stills.js` | a few preview frames. `node stills.js 2.5 8 20 38` |
+| `verify.sh` | post-render check. `bash verify.sh out/video.mp4` |
 | `cutout.py` | background removal |
 | `assets/fonts/` | Scheherazade New 400/600, Great Vibes — the only bundled assets |
 | `assets/singer_cut.png`, `assets/girl.png` | **you create these** from the user's two photos (step 0) |

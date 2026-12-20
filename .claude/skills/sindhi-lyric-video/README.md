@@ -48,6 +48,8 @@ AI khud ye sab karega, magar jaan lo ke hoga kya:
 3. Reference video ki lyrics screen se parhega aur un ki timing nikalega.
 4. Us video se awaz alag karega.
 5. Pehle chand frames dikhayega. Tum OK karoge to poori video banayega.
+6. Aakhir mein `verify.sh` chala kar khud check karega ke video theek bani hai —
+   size, fps, awaz, lambai, aur ye ke style mein koi chher-chhar to nahi hui.
 
 ## Kya badalta hai, kya nahi
 
