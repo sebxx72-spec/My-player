@@ -14,18 +14,32 @@ user before changing it.
 
 ---
 
-## STEP 0 — Ask the user this, before anything else
+## STEP 0 — Collect three things from the user. Do not start without them.
 
-> **"Watermark mein kaunsa naam likhun? (tumhara account / page ka naam)"**
+**Stop and ask before doing any other work.** Do not analyse the video, do not write any file, do not
+render anything until all three are in hand. There are no bundled photos in this skill on purpose —
+if a photo is missing, ask for it; never substitute one, never generate one, never silently crop one
+out of the reference video.
 
-Nothing renders until you have it. Put the answer in `lyrics.js` as `singerEn`.
-It appears as the second line of the centre watermark, in the Great Vibes script font.
-Write it exactly as the user types it, normal title case (ALL CAPS breaks this font — the
-letters stop joining and it looks wrong).
+Ask for all three in one message:
+
+> **1. Singer ki photo** — jo gaane wala hai (misal Shaman Ali Mirali). Jitni saaf ho utni achhi.
+> **2. Larki ki photo** — koi bhi achhi si tasveer, ye upar daayen kone mein lagegi.
+> **3. Watermark ka naam** — tumhara account ya page ka naam, jo neeche likha aayega.
+
+Then:
+
+- Run `cutout.py` on **both** photos to strip their backgrounds (see "Preparing the two cut-outs").
+  Save them as `assets/singer_cut.png` and `assets/girl.png`.
+- Put the watermark name in `lyrics.js` as `singerEn`. Write it exactly as the user typed it, in
+  normal title case — ALL CAPS breaks the Great Vibes font, the letters stop joining and it looks wrong.
 
 Also confirm, if not obvious from the reference video:
 - the singer's name in Arabic script (`singerAr`)
 - whether they want a TikTok/Instagram handle under it (`handle`, optional, usually empty)
+
+If the user has no photo of the singer at all, you may crop one from the reference video as a last
+resort — but tell them first that it will look soft, and ask them to send a better one if they can.
 
 ---
 
@@ -179,21 +193,45 @@ is byte-identical on a re-run.
 Both photos must have their background removed, so they sit on the Ajrak with no box, frame or edge.
 
 ```bash
-python cutout.py input.jpg assets/girl.png --green build/girl_green.png
+python cutout.py singer.jpg assets/singer_cut.png --green build/singer_green.png
+python cutout.py girl.jpg   assets/girl.png       --green build/girl_green.png
 ```
 
-`cutout.py` uses `rembg` (`u2net_human_seg`) with alpha matting, then crops to the subject.
-The `--green` copy is only for you to inspect the edges. Install: `pip install "rembg[cpu]" pillow`.
+`cutout.py` does three things, and all three matter for keeping the style identical:
 
-This also removes any watermark that was sitting in the old background.
+1. **Removes the background** with `rembg` (`u2net_human_seg`) and alpha matting, so the subject sits
+   on the Ajrak with no box, frame or edge. This also removes any watermark that was in the old
+   background.
+2. **Normalises the framing.** Whatever the user sends — full body, wide shot, tight close-up,
+   any aspect ratio — the result is cropped from the top of the subject to a fixed
+   **height = 1.20 × width** (head and shoulders). That ratio is taken from the two cut-outs in the
+   approved video (1.16 and 1.22). Without this step a full-body photo would render with a tiny face
+   and the video would not match. A photo too narrow for that ratio is trimmed evenly left and right.
+   `--no-frame` skips it; only use that if the user asks.
+3. **Writes a `--green` copy** for you to inspect: the cut-out on flat green, so you can see the edges.
+   Look at it before rendering. Check for hair cut off, a halo of old background, or a missing hand.
+   If the edge is bad, try `--model isnet-general-use`, or ask for a photo with a cleaner background.
 
-Bundled: `assets/singer_cut.png` (Shaman Ali Mirali) and `assets/girl.png`. For a different song,
-swap `singer_cut.png`. Use the highest-resolution photo available — a crop from a 576 px video is soft.
+Install: `pip install "rembg[cpu]" pillow`.
+
+Because the template sizes both cut-outs by **height (500 px)**, and `cutout.py` fixes their
+proportion, two completely different photos end up the same visual size in the same corners. The user
+can change the faces; they cannot accidentally change the layout.
+
+Both come from the user (step 0). Nothing is bundled. Save them as `assets/singer_cut.png` and
+`assets/girl.png` — the template loads exactly those two paths. Use the highest-resolution source the
+user has; a crop from a 576 px video will be visibly soft.
+
+Check the result before using it: the `--green` copy shows the edges against flat green. Look for
+hair cut off, a halo of old background, or a missing hand. If the edge is bad, try the other model
+(`isnet-general-use`) or ask for a photo with a cleaner background.
 
 ---
 
 ## Rules
 
+- **Never start without the two photos and the watermark name.** No placeholders, no stand-in images,
+  no photo of your own choosing. Ask, then wait.
 - **Never redesign.** The user approved this look after many rounds. Changing a font, a position,
   a size or an effect without being asked is a mistake, even if you think it looks better.
 - **Ask for the watermark name first.** Do not ship a video with a placeholder or someone else's name.
@@ -219,6 +257,6 @@ All free, all local, no API keys. 4 CPU cores render 44 s in about 2 minutes.
 | `render.js` | frames → mp4 with audio. `node render.js <start> <end> <out.mp4> [workers]` |
 | `stills.js` | a few preview frames. `node stills.js 2.5 8 20 38` |
 | `cutout.py` | background removal |
-| `assets/fonts/` | Scheherazade New 400/600, Great Vibes |
-| `assets/singer_cut.png`, `assets/girl.png` | the two cut-outs |
-| `assets/song.wav` | you create this per song (step 2) |
+| `assets/fonts/` | Scheherazade New 400/600, Great Vibes — the only bundled assets |
+| `assets/singer_cut.png`, `assets/girl.png` | **you create these** from the user's two photos (step 0) |
+| `assets/song.wav` | **you create this** from the reference video (step 2) |

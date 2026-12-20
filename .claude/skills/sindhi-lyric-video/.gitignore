@@ -1,3 +1,6 @@
 out/
 build/
 assets/song.wav
+assets/girl.png
+assets/singer_cut.png
+assets/*_src*

@@ -14,6 +14,27 @@ const W = +(process.env.W || 1080), H = +(process.env.H || 1080);
 const tpl = process.env.TEMPLATE || 'template.html';
 const audio = path.resolve(__dirname, process.env.AUDIO || 'assets/song.wav');
 
+// --- zaroori cheezon ka check: adhoori setup par chup-chaap mat chalo ---
+function requireAssets() {
+  const need = ['assets/singer_cut.png', 'assets/girl.png'];
+  const miss = need.filter(f => !fs.existsSync(path.join(__dirname, f)));
+  if (miss.length) {
+    console.error('\nRUKO: ye file nahi mili -> ' + miss.join(', ') +
+      '\nUser se singer aur larki ki photo maango, phir cutout.py chala kar inhein banao.' +
+      '\n  python cutout.py singer.jpg assets/singer_cut.png' +
+      '\n  python cutout.py girl.jpg   assets/girl.png\n');
+    process.exit(1);
+  }
+  const ly = fs.readFileSync(path.join(__dirname, 'lyrics.js'), 'utf8');
+  const m = ly.match(/singerEn:\s*"([^"]*)"/);
+  if (!m || !m[1].trim()) {
+    console.error('\nRUKO: lyrics.js mein singerEn khali hai.' +
+      '\nUser se watermark ka naam poochho aur wahan likho.\n');
+    process.exit(1);
+  }
+}
+requireAssets();
+
 const dir = path.join(__dirname, 'build', 'frames');
 fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
 const total = Math.round((e - s) * FPS);
