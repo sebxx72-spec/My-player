@@ -12,17 +12,18 @@ jahan text badla wahan line todi. Waqt frame tak theek hai.
 
 ## Sudhar (user ne bataye)
 
-- Sab waqt **1.00 s pehle** kar diye gaye. Title line (singer ka naam) nikal di:
-  pehli lyric ab 0.30 s par aati hai, title ke liye jagah nahi bachi.
-- Line 3: maine `قاتل` likha tha — asal lafz **`ڦاٽل`** hai. (576px ki video me
-  ڦ bilkul ق jaisa aur ٽ bilkul ت jaisa lagta hai.)
-- Line 4: `بہ` (U+06C1) ki jagah ab standard **`به`**.
+- **Waqt:** pehle 1.00 s aage kiya tha — bohot zyada tha, lyrics audio se aage
+  nikal gayin. Ab reference ke naap par sirf **0.30 s** ka lead hai (itna ke wipe
+  khulne tak lafz apne waqt par poora ho jaye). Title line bahaal.
+- **Lyrics user ne khud theek kar ke bhejin** (lines 1-7); 8 aur 9 waisi hi hain:
 
-## Jin alfaz par abhi bhi shak hai
+  | # | Maine likha tha | User ne theek kiya |
+  |---|---|---|
+  | 1 | `ها سانگو ناهي ساه جو` | `هئي سانگو ناهي ساهه جو` |
+  | 3 | `قاتل آهيان واه جو` | `ڦاٿل آهيان واه جو` |
+  | 4 | `هئي ڪجهه به ٿي ڇا به ٿي` | `هئي ڪجھ بي ٿئي ڇا بي ٿئي` |
+  | 6 | `پل مران مرڻ ڏيو` | `ڀلي مران مرڻ ڏيو` |
 
-| # | Jo likha hai | Shak |
-|---|---|---|
-| 8 | `هر سر وڃي پل وڃين` | pehla lafz saaf nahi — `هر` ya `هو`; `سر وڃي` alag hai ya `سروڃي` ek lafz |
-| 4 | `هئي ڪجهه به ٿي ڇا به ٿي` | `ڇا` ya `چا` |
-| 1 | `ها سانگو ناهي ساه جو` | `سانگو` ya `سانڳو` |
-| 3 | `ڦاٽل آهيان واه جو` | `واه` ya `واهه` |
+  Sabaq: 576px ki dhundli video me **ڦ ق jaisa, ٿ ٽ jaisa, ڀ پ jaisa** lagta hai.
+  Sindhi ke khaas harf (ڦ ٿ ٽ ڀ ڄ ڃ ڏ ڌ ڳ) hamesha user se confirm karao.
+
