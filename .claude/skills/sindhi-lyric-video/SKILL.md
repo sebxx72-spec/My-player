@@ -252,6 +252,8 @@ All free, all local, no API keys. 4 CPU cores render 44 s in about 2 minutes.
 | File | What it is |
 |---|---|
 | `SKILL.md` | this |
+| `README.md` | install steps and a short overview, for the user |
+| `install.sh` | copies this folder into `.claude/skills/` and reports missing dependencies |
 | `template.html` | the whole renderer: layout, Ajrak SVG, effects, `renderFrame(t)` |
 | `lyrics.js` | **the only file that changes per song** |
 | `render.js` | frames → mp4 with audio. `node render.js <start> <end> <out.mp4> [workers]` |
