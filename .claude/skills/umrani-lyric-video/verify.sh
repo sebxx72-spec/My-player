@@ -42,7 +42,7 @@ NAME=$(grep -o 'watermark:[^,]*' "$HERE/lyrics.js" | sed 's/.*"\(.*\)".*/\1/')
 [ -n "${NAME// /}" ] && say ok "watermark ka naam: $NAME" || say no "watermark ka naam khali hai"
 
 # --- template chhera to nahi gaya (naapi hui jagahein) ---
-for k in 'height:580px' 'left:136px;top:399px' 'left:268px;top:426px' '700 37px/1.4 Naskh' \
+for k in 'height:580px' 'left:136px;top:399px' 'left:268px;top:426px' '400 38px/1.4 Sch' \
          'left:272px;top:593px' '400 21px/1 Sans' 'left:271px;top:622px' 'width:1080px;height:1080px'; do
   grep -qF "$k" "$HERE/template.html" && say ok "template wahi hai ($k)" \
     || say no "template badal diya gaya hai, ye nahi mila: $k"
