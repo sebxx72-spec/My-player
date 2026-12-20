@@ -11,7 +11,7 @@ const total = Math.round((e - s) * FPS);
 
 (async () => {
   const browser = await chromium.launch();
-  const url = 'file://' + path.join(__dirname, 'template.html');
+  const url = 'file://' + path.join(__dirname, process.env.TEMPLATE || 'template.html');
   let next = 0; const t0 = Date.now();
   await Promise.all([...Array(workers)].map(async () => {
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
