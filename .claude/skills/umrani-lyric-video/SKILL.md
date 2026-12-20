@@ -186,6 +186,37 @@ a row — merge them into one line and mark it `title: true`; the template does 
 Repeated lines really do repeat in these songs. Do not merge them; keep each repetition with its
 own timing.
 
+**Lines that follow each other with no gap.** The bright-pixel run only breaks when the band goes
+dark. Where one line wipes out and the next wipes in without a dark frame, two lines read as one
+long run. Catch them by comparing each frame's mask with the current line's: when the overlap
+(IoU) drops below about 0.45 while the pixel count is still high, the text changed — break there.
+A run of 7 s in a song whose other lines last 2 s is the tell.
+
+### 5.4a The timing is the reference's. Never shift it.
+
+`s` and `e` come from the reference video's own frames and go into `lyrics.js` **unchanged**. No
+lead, no delay, no "feels better half a second earlier". The audio is the same file, so the
+reference's frame numbers already are the match.
+
+This was learned the hard way on `lyric-video-05`: the measured timing was right, the user said
+"thoda fast karo", and shifting it -1.00 s, then -0.30 s, then +1.00 s made it worse every time.
+Putting the measured numbers back fixed it.
+
+If the user says the lyrics are out of sync:
+
+1. **Do not shift anything yet.** Measure your own output the same way you measured the reference
+   (same crop, same threshold) and put the two lists side by side.
+2. If they match within 1-2 frames, the timing is right - say so, with the two lists, and look for
+   the real cause (wrong line order, a line that is actually sung twice, a missed line break
+   inside a long run).
+3. Only shift if the user names a direction **and** an amount after seeing that comparison, and
+   then shift only the lines he names.
+
+```python
+# apni video ko ussi tarah naapo, phir dono fehristein saath rakho
+ffmpeg -v error -i out/video.mp4 -vf "crop=1080:70:300:420,scale=540:35" mine/m_%04d.png
+```
+
 ### 5.5 Tell the user
 
 Say plainly that you read the spelling off a low-resolution screen and he should check it. List the
@@ -495,6 +526,8 @@ the face; he cannot accidentally change the layout.
 | A line still on screen when the next starts | `e` is the moment the un-type **finishes**, not when it starts | give the next line an `s` at or after the previous `e` |
 | Text sits in the middle of the frame | somebody "centred" it | its centre is (578, 456); see "Why the text column sits where it does" |
 | Dots on ي, ن, ڄ look missing in the finished mp4 | **the wipe's mask was cutting them off** (see "Why line-height 2"), and below ~45 px they are only a pixel or two anyway | `line-height:2`, weight **600**, size **47 px**, `-webkit-text-stroke:0.35px`. Do NOT chase it with `lang="sd"`, `locl` or another font: all were tested and change nothing |
+| User kehta hai lyrics audio se match nahi kartin | aksar waqt theek hota hai aur masla kahin aur hai | 5.4a — pehle apni video naapo aur reference se milao; naapne se pehle kuch shift mat karo |
+| Ek line 7 s chalti hai jab baqi 2 s ki hain | do lines bina andhere frame ke ek doosri me badal gayin | 5.4 — IoU se break dhoondo |
 | Dots missing on **some** words only (پنهنجي, سچائي) but fine on others (اي) | certain proof: that is the mask clipping, not the font | raise `line-height`, never the font size alone |
 | Lyrics hidden behind TikTok's buttons | the text column was moved right | the longest line must end by x ≈ 815 |
 | The whole frame is orange in a still | you caught a warm flash (1.03 + 5k s) | that is correct; pick another time too |
