@@ -1,0 +1,47 @@
+// Poori video render karta hai: Playwright har frame ka screenshot leta hai, phir ffmpeg audio jodta hai.
+//
+// Usage:  node render.js <start_sec> <end_sec> <out.mp4> [workers]
+// Env:    TEMPLATE=template.html  W=1080  H=1080  FPS=30  AUDIO=assets/song.wav
+//
+// Misal:  node render.js 0 43.95 out/video.mp4 3
+const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
+const fs = require('fs'), path = require('path');
+
+const [start = 0, end = 30, out = 'out/video.mp4', workersArg = 3] = process.argv.slice(2);
+const FPS = +(process.env.FPS || 30), s = +start, e = +end, workers = +workersArg;
+const W = +(process.env.W || 1080), H = +(process.env.H || 1080);
+const tpl = process.env.TEMPLATE || 'template.html';
+const audio = path.resolve(__dirname, process.env.AUDIO || 'assets/song.wav');
+
+const dir = path.join(__dirname, 'build', 'frames');
+fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+const total = Math.round((e - s) * FPS);
+
+(async () => {
+  const browser = await chromium.launch();
+  const url = 'file://' + path.join(__dirname, tpl);
+  let next = 0; const t0 = Date.now();
+  await Promise.all([...Array(workers)].map(async () => {
+    const page = await browser.newPage({ viewport: { width: W, height: H } });
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(400);
+    while (next < total) {
+      const i = next++;
+      await page.evaluate(t => window.renderFrame(t), s + i / FPS);
+      await page.screenshot({ path: path.join(dir, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 93 });
+      if (i % 150 === 0) console.log(`frame ${i}/${total}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    }
+  }));
+  await browser.close();
+
+  fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+  const args = ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(dir, '%05d.jpg')];
+  if (fs.existsSync(audio)) args.push('-ss', String(s), '-t', String(e - s), '-i', audio);
+  args.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-profile:v', 'high');
+  if (fs.existsSync(audio)) args.push('-c:a', 'aac', '-b:a', '192k', '-shortest');
+  args.push('-movflags', '+faststart', out);
+  execFileSync('ffmpeg', args, { stdio: 'inherit' });
+  console.log('done', out);
+})();
