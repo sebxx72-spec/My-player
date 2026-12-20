@@ -74,8 +74,10 @@ Then:
 
 - Run `cutout.py` on **both** photos to strip their backgrounds (see "Preparing the two cut-outs").
   Save them as `assets/singer_cut.png` and `assets/girl.png`.
-- Put the watermark name in `lyrics.js` as `singerEn`. Write it exactly as the user typed it, in
-  normal title case — ALL CAPS breaks the Great Vibes font, the letters stop joining and it looks wrong.
+- Put the watermark name in `lyrics.js` as `singerEn`, in **title case**: `Aqsa Edits`, never
+  `AQSA EDITS`. Great Vibes is a joining script; in capitals the letters stop joining and the word
+  turns into a smear. If the user types it in capitals, write it in title case anyway and say why.
+  This has been got wrong twice.
 
 Also confirm, if not obvious from the reference video:
 - the singer's name in Arabic script (`singerAr`)
@@ -110,7 +112,10 @@ Open those images and read each line. Write every line into `lyrics.js` with:
 - `s` = the first moment the line is fully readable, minus ~0.15 s (the blur-in starts before that)
 - `e` = the last moment it is still fully readable
 - `title: true` on the opening line (usually the singer's name)
-- `cta: true` on a "support karo" style line, if the reference has one — it renders gold
+- `cta: true` on a "support karo" style line — it renders gold **and blinks like the opening
+  title** (same flicker, same code path). Use it in the instrumental gap between verses: the user
+  asked for it there, in Sindhi, in the lyric font, e.g. `سپورٽ ڪريو سائين`. A gap of three
+  seconds or more is worth filling; a shorter one is not.
 
 Repeat lines really do repeat in these songs. Do not merge them; keep each repetition with its own timing.
 

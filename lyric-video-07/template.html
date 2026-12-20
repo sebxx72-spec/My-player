@@ -146,7 +146,9 @@ window.renderFrame=function(t){
     if(t<l.s-0.01||t>l.e+OUT){el.style.opacity=0;return}
     const pi=ease((t-l.s)/IN), po=easeIn((t-l.e)/OUT);
     let op=pi*(1-po), bl=(1-pi)*12+po*12;
-    if(l.title){
+    // title aur cta — dono ek hi blink karte hain (user ne gap wali
+    // "support karo" line ke liye wahi intro wala effect maanga tha)
+    if(l.title||l.cta){
       const k=Math.floor(t*6.5), f=rnd(k+11);
       const flick=t<l.e-0.4?(f<0.35?0.35:1):1;
       op*=flick; el.style.setProperty('--g',(0.35+0.5*flick*(0.6+0.4*Math.sin(t*9))).toFixed(2));
