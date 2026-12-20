@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'); const path = require('path');
 const tpl = process.env.TEMPLATE || 'template.html', pre = process.env.PREFIX || '', q = process.env.Q || '';
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: +(process.env.H || 1920) } });
   await p.goto('file://' + path.join(__dirname, tpl) + q); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
   for (const t of process.argv.slice(2)) {
     await p.evaluate(t => renderFrame(t), +t);

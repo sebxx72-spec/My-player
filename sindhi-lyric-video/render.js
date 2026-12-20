@@ -14,7 +14,7 @@ const total = Math.round((e - s) * FPS);
   const url = 'file://' + path.join(__dirname, process.env.TEMPLATE || 'template.html');
   let next = 0; const t0 = Date.now();
   await Promise.all([...Array(workers)].map(async () => {
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+    const page = await browser.newPage({ viewport: { width: 1080, height: +(process.env.H || 1920) } });
     await page.goto(url); await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
     while (next < total) {

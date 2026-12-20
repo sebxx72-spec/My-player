@@ -22,16 +22,18 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 #fx{inset:0}
 /* larki: upar daayen */
 /* larki: upar daayen, cut-out (koi background nahi) */
-#girl{right:10px;top:120px;width:620px}
+#girl{right:0;top:195px;width:660px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 97%);
+  mask-image:linear-gradient(to bottom,#000 72%,transparent 97%)}
 #girl img{width:100%;height:auto;display:block;filter:contrast(1.04) saturate(1.02) drop-shadow(0 0 30px rgba(0,0,0,.6))}
 /* singer: neeche baayen cut-out */
-#singer{left:0;bottom:0;width:720px;filter:drop-shadow(0 0 30px rgba(0,0,0,.6))}
+#singer{left:-10px;bottom:0;width:780px;filter:drop-shadow(0 0 30px rgba(0,0,0,.6))}
 /* naam plate: singer ke daayen */
-#plate{left:560px;top:1215px;width:500px;text-align:center}
+#plate{left:580px;top:1255px;width:480px;text-align:center}
 #nameAr{direction:rtl;font:400 96px/1.15 Lateef;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.9)}
 #nameEn{font:52px/1 Vibes;color:#f1e7d2;margin-top:-6px;text-shadow:0 0 12px rgba(255,230,180,.35),0 3px 6px #000}
 /* lyrics: baayen, girl ke saath */
-#lyricBox{left:20px;top:430px;width:560px;height:260px;display:flex;align-items:center;justify-content:center}
+#lyricBox{left:10px;top:470px;width:560px;height:260px;display:flex;align-items:center;justify-content:center}
 .line{position:absolute;direction:rtl;white-space:nowrap;text-align:center;font:400 128px/1.3 Lateef;color:#fff;
   text-shadow:0 0 18px rgba(255,255,255,var(--g,.2)),0 4px 12px rgba(0,0,0,.95)}
 .line.title{color:#fff}
