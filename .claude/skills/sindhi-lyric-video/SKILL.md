@@ -5,12 +5,55 @@ description: Build a Sindhi/Urdu lyric video in the user's own locked "Ajrak" st
 
 # Sindhi lyric video (locked style)
 
-Make a square lyric video in **one fixed visual style that is already approved and must not be changed**.
-The only things that change per song are: the lyrics, their timing, the audio, the singer's name, and the watermark name.
+## THE ONE RULE
 
-Everything else — background, layout, fonts, colours, effects, timings of effects — is locked. Do not
-"improve" it, do not substitute fonts, do not move things. If you think something looks wrong, ask the
-user before changing it.
+**You do not design anything. You run `template.html` exactly as it is.**
+
+The look is already finished and approved. It lives in `template.html` in this folder. Your job is to
+fill in four blanks and press go. Any two AIs following this file must produce the same video from the
+same inputs, and that only happens if nobody writes their own version of the renderer.
+
+**The only file you may edit is `lyrics.js`.**
+
+| You change | You never touch |
+|---|---|
+| `lyrics.js` — lyrics, their timing, duration, singer's name, watermark name | `template.html` |
+| `assets/singer_cut.png`, `assets/girl.png` — made from the user's photos with `cutout.py` | `render.js`, `stills.js`, `cutout.py` |
+| `assets/song.wav` — taken from the reference video | the fonts in `assets/fonts/` |
+
+### Do not do any of these
+
+- Do not write HTML, CSS, JavaScript, Python, ffmpeg filters or any other code to draw the video.
+  The renderer exists. Use it.
+- Do not use a different tool to make the video — not MoviePy, not Remotion, not After Effects,
+  not an ffmpeg `drawtext` chain, not an image-generation model. Only `render.js`.
+- Do not substitute a font, even one that "looks the same". The fonts are in `assets/fonts/`.
+- Do not move, resize or restyle anything: not the cut-outs, not the lyrics, not the watermark.
+- Do not add anything that is not already there: no new overlay, no logo, no emoji, no progress bar,
+  no extra animation, no music visualiser.
+- Do not change the aspect ratio. It is 1080 × 1080.
+- Do not re-time or re-tune the effects. The flash is every 5 seconds starting at 1.03 s, and that
+  is final.
+- Do not skip the still check, and do not skip asking for the three inputs.
+
+If something genuinely looks broken, **ask the user** before changing it. Do not fix it silently.
+
+The long specification further down is **reference only** — it exists so the style can be rebuilt if
+these files are ever lost, and so you can answer questions about it. It is not an invitation to
+reimplement anything while the files are present.
+
+---
+
+## What the user gives you, and what you do with it
+
+| The user gives | You turn it into |
+|---|---|
+| a reference lyric video | the lyrics + their timing (read off its screen) → `lyrics.js`, and the audio → `assets/song.wav` |
+| a photo of the singer | `assets/singer_cut.png` via `cutout.py` |
+| a photo of a girl | `assets/girl.png` via `cutout.py` |
+| a watermark name | `singerEn` in `lyrics.js` |
+
+Nothing else is an input. Nothing else is a decision.
 
 ---
 
