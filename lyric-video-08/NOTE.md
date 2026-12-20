@@ -5,6 +5,6 @@
   ka music gap milta hai, jahan blinking CTA line rakhi hai.
 - Lyrics Whisper (large-v3) se suni gayi hain aur phir Sindhi me likhi hain.
   **User ne abhi confirm nahi kiya.** Shak wali jagah:
-  - "پير پٽيندو ٿو کڻندو اچي"  (pehla lafz "پٽيندو" hai ya kuch aur)
+  - pehli line ka doosra lafz user ne khud theek karwaya: "پدمڙا" (Whisper ne "پٽيندو" suna tha)
   - "لوڏا آهن نوابي"           ("لوڏا" / "لوڍا")
   - "نيڻ شرابي آهن"            ("آهن" hai ya "اٿئي")
