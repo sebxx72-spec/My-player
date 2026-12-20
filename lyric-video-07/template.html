@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <title>Sindhi lyric video</title>
 <style>
-/* Lyrics font: Scheherazade New — pixel-match se original ke sab se qareeb nikla */
-@font-face{font-family:Sch;font-weight:400;src:url(assets/fonts/scheherazade-new-arabic-400-normal.woff2)}
-@font-face{font-family:Sch;font-weight:600;src:url(assets/fonts/scheherazade-new-arabic-600-normal.woff2)}
+/* Lyrics font: Sarem Marjan (user ne khud chuna; Scheherazade hata di gayi) */
+@font-face{font-family:Sch;font-weight:400;src:url(assets/fonts/sarem-marjan-400-normal.woff2)}
 @font-face{font-family:Vibes;src:url(assets/fonts/great-vibes-latin-400-normal.woff2)}
 html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
 #stage{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
@@ -36,7 +35,7 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
 #nameEn{font:34px/1 Vibes;color:#f1e7d2;margin-top:34px;text-shadow:0 0 10px rgba(255,230,180,.35),0 2px 5px #000}
 /* lyrics: baayen, upar wale hisse mein (original jaisi jagah) */
 #lyricBox{left:20px;top:195px;width:600px;height:200px;display:flex;align-items:center;justify-content:center}
-.line{position:absolute;direction:rtl;white-space:nowrap;text-align:center;font:400 84px/1.35 Sch;color:#fff;
+.line{position:absolute;direction:rtl;white-space:nowrap;text-align:center;font:400 60px/1.35 Sch;color:#fff;
   text-shadow:0 0 16px rgba(255,255,255,var(--g,.2)),0 3px 10px rgba(0,0,0,.95)}
 .line.cta{color:#f4dca0}
 #handle{left:289px;top:812px;width:470px;text-align:center;font:600 22px/1 sans-serif;color:rgba(255,240,210,.5);letter-spacing:2px}
@@ -103,7 +102,7 @@ const els=L.map(l=>{const d=document.createElement('div');d.className='line'+(l.
 // Sab lines ka font size EK hi hota hai: sab se chaudi line ke hisaab se tay hota hai,
 // taake chhoti line bari aur lambi line chhoti na lage.
 (function(){
-  const BASE=84, MAXW=590;
+  const BASE=60, MAXW=590;
   let maxw=0; for(const d of els) maxw=Math.max(maxw, d.getBoundingClientRect().width);
   const size = maxw>MAXW ? BASE*MAXW/maxw : BASE;
   for(const d of els){ d.style.fontSize=size.toFixed(2)+'px'; d.style.opacity=0; }

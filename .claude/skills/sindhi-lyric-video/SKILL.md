@@ -298,13 +298,13 @@ If you are rebuilding this from scratch (no files), these numbers are the whole 
 9. **Watermark** — dead centre of the frame, in the diagonal gap between the two cut-outs.
    Block centred at **x 48.5 %, y 63.5 %** of the frame (measured off the reference).
    In CSS: `left:289px; top:634px; width:470px; text-align:center`.
-   - Line 1: singer's name, Arabic script, Scheherazade New 400, **52 px**, white,
+   - Line 1: singer's name, Arabic script, Sarem Marjan 400, **52 px**, white,
      `text-shadow: 0 0 12px rgba(255,255,255,.22), 0 3px 8px rgba(0,0,0,.9)`
    - Line 2: the **user's watermark name**, Great Vibes, **34 px**, `#f1e7d2`,
      `margin-top:34px` (this gap matters — any less and it collides with the Arabic descenders),
      `text-shadow: 0 0 10px rgba(255,230,180,.35), 0 2px 5px #000`
 10. **Lyrics** — left side, upper area. Box `left:10px; top:195px; width:600px; height:200px`,
-    contents centred. Scheherazade New 400, **84 px**, white, `direction:rtl`, single line,
+    contents centred. Sarem Marjan 400, **60 px**, white, `direction:rtl`, single line,
     `text-shadow: 0 0 16px rgba(255,255,255,.2), 0 3px 10px rgba(0,0,0,.95)`.
     A line wider than 590 px is scaled down to fit. A `cta` line is `#f4dca0`.
 11. **Film grain** — a 540×540 noise canvas scaled to 1080, `mix-blend-mode:overlay`, `opacity:.17`.
@@ -316,11 +316,18 @@ If you are rebuilding this from scratch (no files), these numbers are the whole 
 
 | Use | Font | Why |
 |---|---|---|
-| Lyrics + singer's name | **Scheherazade New** (SIL, free) | Chosen by pixel-matching 110 font/weight combinations against the reference's own frames. It won on shape and its rendered width matched the reference to within 1 %. It is a Naskh face built for extended Arabic, including Sindhi's extra letters. |
+| Lyrics + singer's name | **Sarem Marjan 1.1** (Ayesha Graphics, free to use and distribute) | The user chose it himself and sent the file. It covers every Sindhi letter this skill needs (checked against the cmap: nothing missing). It replaced Scheherazade New in December 2026. |
 | Watermark second line | **Great Vibes** (free) | Matches the English script signature these edits use. |
 
-Bundled in `assets/fonts/`. Otherwise: npm `@fontsource/scheherazade-new`, `@fontsource/great-vibes`,
-or Google Fonts. **Lateef, Amiri, Noto Naskh and Markazi all scored worse — do not use them.**
+Both are bundled in `assets/fonts/` as woff2 — `sarem-marjan-400-normal.woff2` and
+`great-vibes-latin-400-normal.woff2`. They are the only two fonts this style uses; **Scheherazade
+New has been removed and must not come back**, and Lateef, Amiri, Noto Naskh and Markazi all scored
+worse in the original pixel-match. Sarem Marjan is wider per px than Scheherazade, which is why the
+lyric size dropped from 84 px to **60 px** at the same time.
+
+If the user ever sends another font: convert the `.ttf` to woff2 (`TTFont(ttf); f.flavor='woff2';
+f.save(...)`), check its cmap covers ڌ ڳ ڻ ڄ ڃ ڏ ٿ ٽ ڀ ڇ ڪ ۾ ء, drop it in `assets/fonts/`, point
+the `@font-face` at it, delete the old file, and re-check one still before rendering.
 
 ## Motion and timing
 
@@ -415,6 +422,6 @@ All free, all local, no API keys. 4 CPU cores render 44 s in about 2 minutes.
 | `stills.js` | a few preview frames. `node stills.js 2.5 8 20 38` |
 | `verify.sh` | post-render check. `bash verify.sh out/video.mp4` |
 | `cutout.py` | background removal |
-| `assets/fonts/` | Scheherazade New 400/600, Great Vibes — the only bundled assets |
+| `assets/fonts/` | Sarem Marjan 400, Great Vibes — the only bundled assets |
 | `assets/singer_cut.png`, `assets/girl.png` | **you create these** from the user's two photos (step 0) |
 | `assets/song.wav` | **you create this** from the reference video (step 2) |
