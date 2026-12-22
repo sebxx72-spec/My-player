@@ -1,0 +1,10 @@
+const{chromium}=require('playwright');const fs=require('fs');
+const U=['sindhi-song-shaman-mirali-2026','shaman-ali-mirali-song','sindhi-shaman-mirali-song-new','shaman-mirali-songs','shaman-tik-tok-song','shaman-ali-mirali-song-mastan-te-na-full-song','shaman-mirali-new-song-2026','shaman-ali-mirali-old-song','sindhi-status','sindhi-song-status'];
+(async()=>{const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY}});const all={};
+const one=async u=>{const p=await b.newPage({viewport:{width:1300,height:1300}});try{await p.goto('https://www.tiktok.com/discover/'+u,{waitUntil:'domcontentloaded',timeout:40000});await p.waitForTimeout(6500);
+for(let i=0;i<3;i++){await p.mouse.wheel(0,3000);await p.waitForTimeout(700)}
+const r=await p.evaluate(()=>{const out=[],seen=new Set();for(const e of document.querySelectorAll('[data-e2e="video-user-name"]')){const k=Object.keys(e).find(k=>k.startsWith('__reactFiber'));let f=e[k],n=0,hit=null;while(f&&n++<40&&!hit){const q=f.memoizedProps;if(q&&typeof q=='object')for(const v of [q,...Object.values(q)]){if(v&&typeof v=='object'&&!Array.isArray(v)&&/^\d{17,}$/.test(String(v.id||v.itemId||''))&&(v.stats||v.statsV2||v.video||v.playCount!=null)){hit=v;break}}f=f.return}
+if(hit&&!seen.has(hit.id)){seen.add(hit.id);const s=hit.stats||hit.statsV2||hit;out.push({id:hit.id,a:hit.author?.uniqueId||hit.author,v:+s.playCount,l:+s.diggCount,sh:+s.shareCount,t:hit.createTime,dur:hit.video?.duration,w:hit.video?.width,h:hit.video?.height,d:hit.desc})}else if(!hit)out.push({miss:1,text:e.parentElement?.parentElement?.innerText})}return out});
+const ok=r.filter(x=>x.id);ok.forEach(x=>all[x.id]={...x,src:u});console.log(u,r.length,ok.length)}catch(e){console.log(u,'ERR',e.message.slice(0,90))}await p.close()};
+for(let i=0;i<U.length;i+=5)await Promise.all(U.slice(i,i+5).map(one));
+const L=Object.values(all).sort((x,y)=>y.v-x.v);fs.writeFileSync('list.json',JSON.stringify(L));for(const x of L.slice(0,70))console.log(x.v,x.l,x.dur,x.w+'x'+x.h,x.t?new Date(x.t*1000).toISOString().slice(0,7):'',x.a,x.id,(x.d||'').replace(/\n/g,' ').slice(0,70));await b.close()})()
