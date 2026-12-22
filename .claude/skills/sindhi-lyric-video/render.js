@@ -8,7 +8,9 @@ const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 
-const [start = 0, end = 30, out = 'out/video.mp4', workersArg = 3] = process.argv.slice(2);
+// end na diya ho to lyrics.js ki duration istemal hoti hai (pehle 30 s par kat jata tha)
+const DUR = +(fs.readFileSync(path.join(__dirname, 'lyrics.js'), 'utf8').match(/duration:\s*([\d.]+)/) || [0, 30])[1];
+const [start = 0, end = DUR, out = 'out/video.mp4', workersArg = 3] = process.argv.slice(2);
 const FPS = +(process.env.FPS || 30), s = +start, e = +end, workers = +workersArg;
 const W = +(process.env.W || 1080), H = +(process.env.H || 1080);
 const tpl = process.env.TEMPLATE || 'template.html';

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="sd"><head><meta charset="utf-8"><title>Poster style</title><style>
+/* POSTER STYLE: laal/kaala/cream, black & white cut-outs, bare lafz, har line par naya shot. */
+@font-face{font-family:Sch;src:url(assets/fonts/sarem-marjan-400-normal.woff2)}
+@font-face{font-family:Vibes;src:url(assets/fonts/great-vibes-latin-400-normal.woff2)}
+:root{--red:#c2151b;--ink:#0c0a0a;--cream:#f7ead2;--yel:#ffc62e}
+html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
+div,img,canvas{position:absolute}
+#stage{inset:0;overflow:hidden}
+#cam{inset:-40px;transform-origin:50% 45%}
+#bg{inset:0}
+#disc{width:780px;height:780px;border-radius:50%}
+.fig{bottom:0;transform-origin:50% 100%;filter:grayscale(1) contrast(1.22) brightness(1.04)}
+#scrim{left:0;right:0;bottom:0;height:640px;background:linear-gradient(to top,rgba(8,5,5,.97) 0%,rgba(8,5,5,.88) 38%,rgba(8,5,5,.45) 68%,transparent)}
+#plate{left:44px;top:34px;color:var(--cream);direction:rtl;font:400 40px/1.3 Sch;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#wm{right:44px;top:42px;color:var(--cream);font:36px/1.2 Vibes;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#lyr{left:0;width:1080px;top:760px;height:200px}
+.line{left:0;width:1080px;text-align:center;direction:rtl;white-space:nowrap;font:400 118px/1.7 Sch;color:var(--cream);-webkit-text-stroke:1.6px currentColor;text-shadow:0 6px 22px rgba(0,0,0,.75)}
+.line span{display:inline-block}.line .k{color:var(--yel)}
+#eq,#grain{left:0;top:0}#grain{mix-blend-mode:overlay;opacity:.22;width:1080px;height:1080px}
+#flash{inset:0;background:var(--cream);opacity:0}#black{inset:0;background:#000;opacity:0}
+</style></head><body><div id="stage"><div id="cam"><div id="bg"></div><div id="disc"></div>
+<img class="fig" id="singer" src="assets/singer_cut.png"><img class="fig" id="girl" src="assets/girl.png"></div>
+<div id="scrim"></div><div id="plate"></div><div id="wm"></div><div id="lyr"></div>
+<canvas id="eq" width="1080" height="1080"></canvas><canvas id="grain" width="540" height="540"></canvas><div id="flash"></div><div id="black"></div></div>
+<script src="lyrics.js"></script><script src="beat.js"></script><script>
+const $=i=>document.getElementById(i),C=CONFIG,L=LYRICS,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const out=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x)-1;return 1+2.4*x*x*x+1.4*x*x};
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+$('plate').textContent=C.singerAr;$('wm').textContent=C.singerEn;
+const els=L.map(l=>{const d=document.createElement('div');d.className='line';
+  l.t.split(' ').forEach((w,i)=>{if(i)d.append(' ');const s=document.createElement('span');s.textContent=w;if(i===l.k)s.className='k';d.append(s)});$('lyr').append(d);return d});
+// sab lines ka size EK: sab se chaudi line 900px me aa jaye
+document.fonts.ready.then(()=>{let m=0;for(const d of els){d.style.width='auto';m=Math.max(m,d.offsetWidth);d.style.width=''}
+  const z=Math.min(118,118*870/m);for(const d of els)d.style.fontSize=z+'px'});
+const SHOT={ // height, x of centre, bottom offset
+  girl:{bg:'radial-gradient(90% 80% at 50% 35%,#dc2026,#a50f15 75%,#7d0a10)',disc:'#0c0a0a',dx:560,dy:430,g:[1150,540],s:null},
+  singer:{bg:'radial-gradient(90% 80% at 50% 35%,#2a1716,#0c0a0a 80%)',disc:'#c2151b',dx:580,dy:430,g:null,s:[940,580]},
+  both:{bg:'radial-gradient(90% 80% at 50% 35%,#dc2026,#a50f15 75%,#7d0a10)',disc:'#f7ead2',dx:580,dy:440,g:[880,800],s:[760,350]}};
+const W={girl:1110/1332,singer:750/918};
+const gc=$('grain').getContext('2d'),gr=[];let sd=7;const lr=()=>(sd=sd*16807%2147483647)/2147483647;
+for(let k=0;k<5;k++){const im=gc.createImageData(540,540);for(let p=0;p<im.data.length;p+=4){im.data[p]=im.data[p+1]=im.data[p+2]=lr()*255;im.data[p+3]=255}gr.push(im)}
+const eq=$('eq').getContext('2d');
+function fig(id,c,u){const e=$(id);if(!c){e.style.display='none';return}e.style.display='';const[h,x]=c,w=h*W[id];
+  e.style.height=h+'px';e.style.width=w+'px';e.style.left=(x-w/2)+'px';
+  const dir=id==='girl'?1:-1;e.style.transform=`translateX(${dir*(1-out(u/.45))*130-dir*u*5}px) scale(${1+u*.014})`}
+window.renderFrame=t=>{
+  const f=Math.min(BEAT.length-1,Math.round(t*30)),b=BEAT[f];
+  let i=0;L.forEach((l,n)=>{if(t>=l.s-.04)i=n});const l=L[i],u=Math.max(0,t-l.s+.04),S=SHOT[l.shot];
+  $('bg').style.background=S.bg;const D=$('disc').style;D.background=S.disc;D.left=(S.dx-390)+'px';D.top=(S.dy-390)+'px';
+  D.transform=`scale(${.35+.65*back(u/.5)+.05*b})`;
+  fig('girl',S.g,u);fig('singer',S.s,u);
+  $('cam').style.transform=`translate(${Math.sin(t*1.1)*5}px,${Math.cos(t*.9)*4}px) scale(${1+.028*b})`;
+  $('flash').style.opacity=i?(.5*Math.pow(1-cl(u/.2),2)).toFixed(3):0;
+  els.forEach((e,n)=>{const q=L[n];if(n!==i||t>q.e+.15){e.style.display='none';return}e.style.display='';
+    let o=1-cl((t-q.e)/.15);if(q.blink&&u>.5){const r=Math.floor(t*6.5);if(rnd(r+11)<.3)o*=.25}
+    e.style.opacity=o;e.style.transform=`scale(${1+.02*b+u*.006})`;
+    [...e.querySelectorAll('span')].forEach((s,j)=>{const v=(u-.02-j*.13)/.32;s.style.opacity=cl(v*2.2);
+      s.style.transform=`translateY(${(1-back(v))*60}px) scale(${1.35-.35*back(v)})`;s.style.filter=v<1?`blur(${(1-cl(v))*9}px)`:'none'})});
+  eq.clearRect(0,0,1080,1080);const B=BANDS[f];
+  for(let k=0;k<64;k++){const v=B[k<32?31-k:k-32],h=5+v*52,x=92+k*14;eq.fillStyle=k/64<=t/C.duration?'#ffc62e':'rgba(247,234,210,.4)';eq.fillRect(x,1040-h,7,h)}
+  gc.putImageData(gr[f%5],0,0);
+  $('black').style.opacity=Math.max(1-t/.12,cl((t-C.duration+.3)/.3)).toFixed(3)};
+renderFrame(0);
+</script></body></html>

@@ -265,6 +265,17 @@ fails this check, and do not edit `verify.sh` to make it pass.
 
 ---
 
+# FINDING A SONG YOURSELF
+
+When the user asks for "a new song" without sending one:
+
+1. Web-search `tiktok.com` for the singer's status videos and take direct `/video/<id>` links.
+2. `node tiktok_get.js <video-url> out.mp4` saves the clip (reads the file link from the page itself).
+   It needs `www.tiktok.com` and `v16-webapp-prime.us.tiktok.com` allowed in the network settings.
+3. Prefer a clip with Sindhi lyrics on screen: words and timing then come from the picture, not guesses.
+4. Tell the user the song's name before rendering, he may have made it already.
+   Already made: Chari Aa Chari, Dhaga Parahai, Dilbar Aa Muhnjo, Jehen Jaani Laai Tuhnjo.
+
 # THE LOCKED STYLE — exact specification
 
 Canvas **1080 × 1080**, 30 fps, H.264, yuv420p.
@@ -331,6 +342,9 @@ Both are bundled in `assets/fonts/` as woff2 — `sarem-marjan-400-normal.woff2`
 New has been removed and must not come back**, and Lateef, Amiri, Noto Naskh and Markazi all scored
 worse in the original pixel-match. Sarem Marjan is wider per px than Scheherazade, which is why the
 lyric size dropped from 84 px to **60 px** at the same time.
+
+The original TTF carries colour tables that paint some marks red (the hamza in لاءِ). The bundled
+woff2 has `COLR`/`CPAL` removed so everything takes the CSS colour. Do the same to any new font.
 
 If the user ever sends another font: convert the `.ttf` to woff2 (`TTFont(ttf); f.flavor='woff2';
 f.save(...)`), check its cmap covers ڌ ڳ ڻ ڄ ڃ ڏ ٿ ٽ ڀ ڇ ڪ ۾ ء, drop it in `assets/fonts/`, point
