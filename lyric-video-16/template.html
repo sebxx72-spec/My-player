@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Sch;src:url(assets/fonts/sarem-marjan-400-normal.woff2)}@font-face{font-family:Vibes;src:url(assets/fonts/great-vibes-latin-400-normal.woff2)}@font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2)}
+body{margin:0;width:1440px;height:1080px;overflow:hidden;background:#4a0b12;position:relative}body>*{position:absolute}
+#f{left:120px;top:100px;width:1200px;height:800px;overflow:hidden;background:#2a060a}
+#f img{position:absolute;left:0;top:0;width:1200px;height:800px;object-fit:cover}
+#f:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,4,8,.18),rgba(34,4,8,0) 35%,rgba(34,4,8,.62))}
+#r{left:0;width:1440px;top:606px;text-align:center;font:92px/1.1 Anton;letter-spacing:.015em;color:#fbeedb;white-space:nowrap}
+#t{left:0;width:1440px;top:684px;text-align:center;direction:rtl;font:400 104px/1.5 Sch;color:#ffc04a;white-space:nowrap;text-shadow:0 2px 8px rgba(30,2,6,.75)}
+#w{left:0;width:1440px;top:948px;text-align:center;font:46px/1.2 Vibes;color:#f3cf9a}#k{inset:0;background:#000;opacity:0}</style>
+<div id="f"><img id="i"></div><div id="r"></div><div id="t"></div><div id="w">Minahil Edits</div><div id="k"></div>
+<script src="lyrics.js"></script><script src="build/cuts.js"></script><script>
+const $=i=>document.getElementById(i),cl=v=>Math.max(0,Math.min(1,v)),eo=p=>1-(1-cl(p))**3;let cur;const CUT=CUTS,D=CONFIG.duration,N=Math.round(D*30);
+window.renderFrame=async t=>{const f=Math.min(N-1,Math.round(t*30)),I=$('i');I.src=`build/bg/${String(f).padStart(5,'0')}.jpg`;await I.decode();
+let k=0;while(t>=CUT[k+1]-.001)k++;I.style.transform=`scale(${(1.015+(t-CUT[k])*.013).toFixed(4)})`;
+const l=LYRICS.find(x=>t>=x.s-.08&&t<x.e+.05);if(l!==cur){cur=l;$('r').textContent=l?l.r:'';$('t').textContent=l?l.t:''}
+if(l){const u=t-(l.s-.08),d=(l.e-l.s)*.3,a=eo(u/.28),b=eo((u-d)/.4),o=t>D-.7?1:1-cl((t-(l.e-.25))/.28);$('r').style.opacity=a*o;$('r').style.transform=`scale(${(1.05-.05*a+u*.004).toFixed(4)})`;$('t').style.opacity=b*o;$('t').style.clipPath=`inset(-20% 0 -20% ${((1-b)*70).toFixed(1)}%)`}
+$('k').style.opacity=cl((t-D+.4)/.4)};</script>
