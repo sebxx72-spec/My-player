@@ -1,8 +1,9 @@
 # lyric-video-15 - "Cinema" style, gana "جنهن جاني لاءِ تنهنجو"
 
+Pehla version sabz + 1.85:1 tha (jaani_cinema_hd), user ne radd kiya: laal, chhoti likhai, chhota frame.
 User ne reference diya: tiktok.com/t/ZSG7fYRFj ("esa magr iski copy nahi"), phir kaha cinematic ratio me karo.
 Reference ka usool: ek rang ka frame, duotone romantic footage, aadhi line moti Roman + aadhi Sindhi, koi effect nahi.
-Hamara farq: gehra sabz + narangi + cream, chaura 1.85:1 parda, likhai parde ke nichle kinare se bahar nikalti hui.
+Hamara farq: laal frame, cream Roman + sunehri Sindhi, likhai frame ke andar neeche. Frame 1200x800 (3:2, reference jaisa naap).
 Canvas 1440x1080 (4:3), reference jaisa.
 
 - Footage: mixkit.co, sab Free License (page par copyrightNotice: Free). ids bg.py me; https://assets.mixkit.co/videos/<id>/<id>-1080.mp4
